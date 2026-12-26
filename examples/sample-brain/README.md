@@ -1,0 +1,15 @@
+# Sample Brain (fictional)
+
+A small, made-up Brain showing what the three hot documents look like once filled in. **Lantern Studio** and everyone in it are fictional.
+
+Lantern Studio is a two-person design studio. Its owner runs one Brain across a ChatGPT Project and a Claude Project.
+
+| File | Shows |
+|---|---|
+| [BRAIN.md](BRAIN.md) | Identity, canonical storage, loading and authority rules |
+| [CURRENT.md](CURRENT.md) | Compact derived state, including a returned handoff and a session that could not edit the index |
+| [BIZSPEC_INDEX.md](BIZSPEC_INDEX.md) | Navigation to three BizSpecs and the cold system records |
+
+Only these three files would be linked as permanent Project sources. The BizSpecs, sessions, and handoffs they point to would live in the same private storage and load on demand.
+
+Paths here are relative placeholders. In Google Drive they would be document links.

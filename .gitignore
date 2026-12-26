@@ -1,0 +1,16 @@
+.env
+.env.*
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+node_modules/
+/My Brain/
+/Agentic Brain/
+/_System/
+/BizSpecs/
+/Outputs/
+/Evidence and Notes/
+/CURRENT.md
+/BIZSPEC_INDEX.md
+/DECISIONS.md

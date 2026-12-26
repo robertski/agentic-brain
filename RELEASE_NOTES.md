@@ -1,0 +1,50 @@
+# v0.1 preview
+
+**Free long-term memory for your AI chats, kept in your own Google Drive or a local folder.**
+
+Have you kept one chat open for a year because it is your memory? A chat is not memory. Long chats can get compressed, and details get lost. Here you decide what to save, and you can open it any time.
+
+- **Pick up whenever you want.** Open a new chat tomorrow or next month and continue from your last save.
+- **Work across agents.** ChatGPT and Claude can share the same notes and hand work to each other.
+- **Own your data.** Your notes are plain files in your own storage. When a new agent comes out, point it at the same files.
+
+More reasons are in [Why use it](README.md#why-use-it).
+
+Agentic Brain gives a new chat a small, inspectable record of prior work.
+You choose what to save. Anything you did not save stays in the old chat.
+
+- Start with [three editable files](starter/) on Google Drive, in a local folder or in private Git.
+- [No Project required](docs/getting-started.md#do-i-need-a-project) in ChatGPT, Claude or a coding agent. A Project is optional.
+- [Test continuity](docs/getting-started.md#restart-test) with a phrase chosen outside the chat.
+- Use linked returns and a short lifecycle log for larger handoffs. A single small review can stay inline.
+- Use [fictional examples](examples/sample-brain/) to explore multi-session work without personal data.
+
+This preview is a protocol and starter kit. Storage, model access and permissions are user-managed. Git support consists of manual commands. Automatic synchronization, continuous background messaging and recovery of unsaved chat content are outside this preview.
+
+For earlier workspaces, preserve the original IDs and any inline returns. Back up your current files before applying template changes. Copy new fields individually to avoid overwriting personal records.
+
+## Tested and untested recovery
+
+ChatGPT and Claude each recovered the same state and next action from one synthetic checkpoint saved in Google Drive. The Claude session was resumed from a summary that did not contain the checkpoint's values.
+
+The recovery answer matched all five expected values. Its message was missing a required expiry. The [channel guide](docs/brain-channel.md#offline-checks) includes an optional offline check for this case.
+
+Later tests on 26 December 2026, each with a secret checkpoint phrase that was only in the files:
+
+- ChatGPT saved a checkpoint to Drive and a completely new Claude chat read it exactly. Claude then saved, and a new ChatGPT chat read Claude's checkpoint exactly.
+- New ChatGPT and Claude chats with Drive connected found the live Brain from built-in memory alone, with nothing pasted.
+- ChatGPT on the web found the Brain from a short line in Custom Instructions. The Codex desktop app ignores those instructions.
+- The Codex desktop app on Windows read and saved a local folder. Claude Code on the same PC then picked up Codex's checkpoint from that folder and saved its own.
+
+Local tests cover a fresh Git checkout, interrupted writes and delayed acknowledgements. The [interaction fixture](tools/interaction-harness/README.md) uses synthetic storage. A real application may behave differently.
+
+These cases are not tested yet:
+
+- Claude's personal preferences as the pointer to the Brain.
+- Either assistant recovering after a real chat freeze or interrupted save.
+
+## Free to use, better with your help
+
+I built this system and it is free for you to use. Help me make it better: tell me what broke, what confused you or what you would change. See [how to contribute](CONTRIBUTING.md).
+
+Use it at your own risk. It comes with no warranty, as the [Apache 2.0 license](LICENSE) explains. Keep your own backup of anything important.

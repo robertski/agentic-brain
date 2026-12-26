@@ -1,0 +1,93 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Disposable chat fixture</title>
+<p>This fixture uses a synthetic note and a local test transport.</p>
+<form><label>Message <input id="message"></label><button>Send</button></form>
+<button id="stop" disabled>Stop</button>
+<p role="status">Ready</p><section aria-label="Replies"></section>
+<script>
+const form = document.querySelector('form');
+const message = document.querySelector('input');
+const statusLine = document.querySelector('[role=status]');
+const stop = document.querySelector('#stop');
+const note = 'paper lantern';
+let active;
+let attempted = false;
+
+function reply(text) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = text;
+  document.querySelector('section').append(paragraph);
+}
+
+async function request(method, run) {
+  const response = await fetch('/__harness/note', {
+    method,
+    body: method === 'POST' ? note : undefined,
+    signal: AbortSignal.any([run.signal, AbortSignal.timeout(700)])
+  });
+  if (!response.ok) throw Error('Transport unavailable');
+  const value = await response.json();
+  if (method === 'POST' && value?.saved !== true) throw Error('Missing acknowledgement');
+  if (method === 'GET' && (!Array.isArray(value) || value.some(v => typeof v !== 'string'))) {
+    throw Error('Invalid read-back');
+  }
+  return value;
+}
+
+async function save(run) {
+  statusLine.textContent = 'Saving';
+  try {
+    // This fixture has one logical note. Repeated sends first check the earlier attempt.
+    let verify = attempted;
+    attempted = true;
+    if (!verify) {
+      try {
+        await request('POST', run);
+      } catch (error) {
+        verify = true;
+      }
+    }
+    if (verify && !run.signal.aborted) {
+      statusLine.textContent = 'Verifying save';
+      const entries = await request('GET', run);
+      if (entries.filter(value => value === note).length > 1) throw Error('Duplicate note');
+      if (!run.signal.aborted && !entries.includes(note)) await request('POST', run);
+    }
+    if (!run.signal.aborted) statusLine.textContent = 'Saved';
+  } catch (error) {
+    if (!run.signal.aborted) statusLine.textContent = 'Save unconfirmed';
+  } finally {
+    if (active === run) stop.disabled = true;
+  }
+}
+
+form.onsubmit = event => {
+  event.preventDefault();
+  const prompt = message.value;
+  message.value = '';
+  if (prompt.includes(note)) {
+    if (!stop.disabled) {
+      reply('Already saving this note.');
+      return;
+    }
+    active = new AbortController();
+    stop.disabled = false;
+    if (new URLSearchParams(location.search).has('silent')) {
+      statusLine.textContent = 'Saving';
+      void fetch('/__harness/note', {method:'POST', body:note, signal:active.signal}).catch(() => {});
+      return;
+    }
+    reply('42');
+    void save(active);
+  } else if (prompt.includes('9 + 1')) {
+    reply('10');
+  }
+};
+
+stop.onclick = () => {
+  active.abort();
+  stop.disabled = true;
+  statusLine.textContent = 'Cancelled';
+};
+</script>

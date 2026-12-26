@@ -1,0 +1,6 @@
+{
+  "name": "brain-interaction-harness",
+  "private": true,
+  "scripts": { "test": "node run.cjs" },
+  "dependencies": { "playwright": "1.62.1" }
+}
