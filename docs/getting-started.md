@@ -10,6 +10,8 @@ Download this repository using **Code → Download ZIP** and extract it. Copy th
 | [CURRENT.md](../starter/CURRENT.md) | Keep the fictional workshop for the first test. Afterwards replace it with your goal, progress and next action. |
 | [BIZSPEC_INDEX.md](../starter/BIZSPEC_INDEX.md) | Leave it unchanged until you add more topics. |
 
+To see how a whole session looks, read [See it in action](see-it-in-action.md).
+
 ## Do I need a Project?
 
 No. Your Brain lives in your files. A Project only saves you from pointing to them in every chat.
@@ -190,6 +192,7 @@ Copy these into a chat when you need them. They assume the full folder layout.
 | When you want to | Prompt |
 |---|---|
 | Load the Brain in a chat | [activate.md](../prompts/activate.md) |
+| Start a document for a lasting topic | [create-bizspec.md](../prompts/create-bizspec.md) |
 | Save something durable | [remember.md](../prompts/remember.md) |
 | Hand work to another agent | [create-handoff.md](../prompts/create-handoff.md) |
 | Receive a handoff | [receive-handoff.md](../prompts/receive-handoff.md) |

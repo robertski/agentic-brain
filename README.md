@@ -32,6 +32,8 @@ Agentic Brain is a starter kit of Markdown files, prompts and handoff templates.
 
 Fill in the owner, storage and location fields in `BRAIN.md`. Start with the fictional workshop in `CURRENT.md`. The third file, `BIZSPEC_INDEX.md`, points to additional work when you have it.
 
+Want to see it first? [Four examples](docs/see-it-in-action.md) show exactly what to attach and paste.
+
 ## First chat
 
 Give the assistant access to the three files in your copy. Paste this prompt.

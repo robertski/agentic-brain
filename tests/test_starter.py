@@ -31,6 +31,15 @@ class StarterTests(unittest.TestCase):
         self.assertEqual(len(prompts), 2)
         self.assertEqual(prompts, re.findall(pattern, guide, re.S))
 
+    def test_example_prompts_match(self):
+        page = (ROOT / "docs/see-it-in-action.md").read_text(encoding="utf-8")
+        prompts = {p.stem: p.read_text(encoding="utf-8") for p in (ROOT / "prompts").glob("*.md")}
+        for name in ("checkpoint", "create-bizspec"):
+            text = re.search(r"```text\n(.*?)\n```", prompts[name], re.S).group(1)
+            self.assertIn(text.replace("[topic]", "online cake orders"), page)
+        for name in ("create-handoff", "receive-handoff"):
+            self.assertIn(prompts[name].split("\n", 1)[1].strip(), page)
+
     def test_restart(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp) / "My Brain"
