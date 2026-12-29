@@ -32,17 +32,14 @@ Agentic Brain is a starter kit of Markdown files, prompts and handoff templates.
 
 Fill in the owner, storage and location fields in `BRAIN.md`. Start with the fictional workshop in `CURRENT.md`. The third file, `BIZSPEC_INDEX.md`, points to additional work when you have it.
 
-Want to see it first? [Four examples](docs/see-it-in-action.md) show exactly what to attach and paste.
+The [full instructions](docs/getting-started.md) explain every step, list all the prompts and play out [four scenarios](docs/getting-started.md#part-3-four-scenarios).
 
 ## First chat
 
-Give the assistant access to the three files in your copy. Paste this prompt.
+Give the assistant the three files in your copy and paste this. `BRAIN.md` holds the rules, so the prompt can be short.
 
 ```text
-Read BRAIN.md, CURRENT.md and BIZSPEC_INDEX.md from My Brain.
-Tell me whether you read live files or snapshots.
-What have we finished, what is still open and what should I do next?
-Read only. If anything is missing, name the missing file and stop.
+Read my Brain files. Where did we leave off, and what's next?
 ```
 
 It should say **five minutes are reserved for introductions** and the next task is **one ten-minute feedback exercise**. The discussion example is still open.
@@ -52,8 +49,7 @@ It should say **five minutes are reserved for introductions** and the next task 
 Change `Checkpoint: initial` in your copy of `CURRENT.md` to a short phrase of your choice. Save it outside the conversation. Commit it if you use Git. Start a fresh chat and give it access to the saved files. Reattach the latest versions if you use uploads.
 
 ```text
-Read the three files from My Brain again. Tell me the exact checkpoint
-and the next action. Name your source. Stop if you cannot verify them.
+Read my Brain files again. What is the exact checkpoint, and what's next?
 ```
 
 A pass requires your new phrase and the same next task. If the answer is stale, [check the source](docs/getting-started.md#troubleshooting) before continuing. Replace the fictional workshop with your real objective once this works.
@@ -68,7 +64,7 @@ A pass requires your new phrase and the same next task. If the answer is stale, 
 
 ## After your first checkpoint
 
-- [Save progress](prompts/checkpoint.md) or [hand the work to another agent](prompts/create-handoff.md).
+- [Save progress](docs/getting-started.md#3-save) or [hand the work to another agent](docs/getting-started.md#scenario-3-chatgpt-writes-claude-reviews).
 - [Explore a larger fictional workspace](examples/sample-brain/) and [add structured records](templates/brain/).
 - [See how the pieces fit together](docs/working-model.md) and [which files to attach](docs/linking-files.md).
 - [Read the protocol](docs/brain-protocol.md), [review the architecture](docs/architecture.md) or [contribute](CONTRIBUTING.md).

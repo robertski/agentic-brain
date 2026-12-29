@@ -1,6 +1,8 @@
 # Create a BizSpec
 
-A BizSpec holds the goal, rules and decisions for one topic that lasts across chats. Replace the topic, then paste this into a chat that can read your Brain.
+A BizSpec holds the goal, rules and decisions for one topic that lasts across chats. If your `BRAIN.md` has a "Create a BizSpec" section, just say: `Create a BizSpec for: [topic]. Ask me about anything unclear.`
+
+If it does not, replace the topic and paste this into a chat that can read your Brain.
 
 ```text
 Create a BizSpec for: [topic]

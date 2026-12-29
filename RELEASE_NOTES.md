@@ -38,8 +38,11 @@ Later tests on 26 December 2026, each with a secret checkpoint phrase that was o
 
 Local tests cover a fresh Git checkout, interrupted writes and delayed acknowledgements. The [interaction fixture](tools/interaction-harness/README.md) uses synthetic storage. A real application may behave differently.
 
+The starter `BRAIN.md` now holds the save, BizSpec and handoff rules, so prompts are one line each. On 29 December 2026 fresh Claude sessions followed them correctly with made-up files. See [what has been tested](docs/getting-started.md#what-has-been-tested).
+
 These cases are not tested yet:
 
+- The one-line prompts in ChatGPT, Codex or the Claude app itself.
 - Claude's personal preferences as the pointer to the Brain.
 - Either assistant recovering after a real chat freeze or interrupted save.
 

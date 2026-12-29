@@ -1,91 +1,303 @@
-# Set up your first Brain
+# Full instructions
 
-Choose one path. Each uses the same [three starter files](../starter/) and the same [restart test](#restart-test).
+This guide takes you from download to daily use. Each step says what to do and why. If you only want the prompts, use the table below.
 
-Download this repository using **Code → Download ZIP** and extract it. Copy the entire `starter` folder outside the extracted repository. Rename the copy `My Brain`. Keep file extensions visible so you can spot names like `CURRENT.md.txt`.
+**How it works:** a chat forgets, but a file does not. You keep three small files. A new chat reads them, works with you, and saves what changed. The next chat, in any app, starts from there.
 
-| File | What to edit |
+| File | What it holds |
 |---|---|
-| [BRAIN.md](../starter/BRAIN.md) | Set your name or alias, preferred storage and private location. |
-| [CURRENT.md](../starter/CURRENT.md) | Keep the fictional workshop for the first test. Afterwards replace it with your goal, progress and next action. |
-| [BIZSPEC_INDEX.md](../starter/BIZSPEC_INDEX.md) | Leave it unchanged until you add more topics. |
+| [BRAIN.md](../starter/BRAIN.md) | The rules every assistant follows. This is why your prompts can be short. |
+| [CURRENT.md](../starter/CURRENT.md) | Where you are now: goal, what is done, what is open, next action. |
+| [BIZSPEC_INDEX.md](../starter/BIZSPEC_INDEX.md) | A list of your longer documents, so an assistant can find them. |
 
-To see how a whole session looks, read [See it in action](see-it-in-action.md).
+## All the prompts
+
+| When | Paste this |
+|---|---|
+| Start a chat | `Read my Brain files. Where did we leave off, and what's next?` |
+| Save | `Save a checkpoint. Show me the change first.` |
+| Start a lasting topic | `Create a BizSpec for: [topic]. Ask me about anything unclear.` |
+| Hand work over | `Hand this to [assistant] as [role], read-only. Task: [task].` |
+| Pick it up in the other app | `You are the [role]. Pick up handoff [ID].` |
+| Bring the answer back | `Here is the answer to [ID]. Store it, then show me the fix.` |
+
+These rely on the rules in `BRAIN.md`, so the assistant must be able to read that file. If your `BRAIN.md` is older and has no "Save a checkpoint" section, copy the new sections from the [starter](../starter/BRAIN.md).
+
+# Part 1: Set up once
+
+## Step 1. Get your own copy
+
+1. On the GitHub page, choose **Code → Download ZIP** and extract it.
+2. Copy the `starter` folder to a private place outside the download.
+3. Rename the copy `My Brain`.
+
+**Why:** the download is only a template. Your copy holds your real work, so it stays private and separate.
+
+## Step 2. Fill in BRAIN.md
+
+Open `BRAIN.md` in a text editor. Fill in your name or alias, where the files live and the location. Leave the rules as they are.
+
+**Why:** the location tells an assistant which copy is the real one. The rules make it show you changes first, wait for your approval and check that each save worked.
+
+Leave `CURRENT.md` as it is for now. It holds a made-up workshop that you use for the test in Step 4.
+
+## Step 3. Choose one home
+
+| Home | Good for | Setup |
+|---|---|---|
+| Google Drive | ChatGPT and Claude, on any device | [Google Drive](#google-drive) |
+| A folder on your PC | Codex and Claude Code | [Local folder](#local-folder) |
+| Private Git | People who want version history | [Private Git](#private-git) |
+
+**Why only one:** two main copies drift apart. You can keep a second copy, but always know which one is the main one.
+
+## Step 4. Check that it works
+
+Do the [restart test](#restart-test). It takes a few minutes and proves that a brand-new chat reads your files instead of guessing.
+
+## Step 5. Put your own work in
+
+Open `CURRENT.md` and replace the workshop with your goal, what is done, one open question and one next action. A few lines are enough.
+
+**Why:** this is what every new chat reads first. Short and current beats long and complete.
+
+# Part 2: Every day
+
+## 1. Start
+
+Open a new chat, give it your three files and paste:
+
+```text
+Read my Brain files. Where did we leave off, and what's next?
+```
+
+**What it does:** the assistant reads your files and tells you what is done, what is open and what comes next. It also says whether it reads your live files or copies.
+
+**Check:** it should repeat your exact checkpoint line. If it does not, it has the wrong files.
+
+## 2. Work
+
+Type your task as you normally would. You do not need to explain the background again.
+
+## 3. Save
+
+Before you leave, paste:
+
+```text
+Save a checkpoint. Show me the change first.
+```
+
+**What it does:** the assistant shows the new text for `CURRENT.md` and waits. Read it, then reply `Approved`.
+
+**Why you approve:** the next chat trusts this file, so a mistake here carries forward.
+
+**Then:** if the assistant can edit your file, it saves, reopens it and confirms. If you attached copies, it gives you the full text. Paste that into your own `CURRENT.md` and save it. An attached file is a copy, so nothing reaches your real file by itself.
+
+## 4. Continue anywhere
+
+Open a new chat in the same app or another one and go back to 1. Always give it the newest files.
+
+# Part 3: Four scenarios
+
+These use a made-up bakery. The chats are invented examples, not real transcripts, and your assistant will word things differently.
+
+| Scenario | Use it when |
+|---|---|
+| [One chat](#scenario-1-one-chat) | You want to start now |
+| [A Project with a BizSpec](#scenario-2-a-project-with-a-bizspec) | You return to the same topic often |
+| [ChatGPT writes, Claude reviews](#scenario-3-chatgpt-writes-claude-reviews) | You want a second opinion |
+| [PC folder and Drive](#scenario-4-pc-folder-and-drive) | You work on a PC and also away from it |
+
+## Scenario 1: One chat
+
+**Attach** your three files to the first message, or pick them from Google Drive if it is connected. **Paste:**
+
+```text
+Read my Brain files. Where did we leave off, and what's next?
+```
+
+> **Assistant:** I have uploaded copies. You are planning online cake orders. Next action: choose the pickup days.
+>
+> **You:** Thursday to Saturday.
+
+**Paste** before you leave:
+
+```text
+Save a checkpoint. Show me the change first.
+```
+
+> **Assistant:** Change to CURRENT.md: pickup is Thursday to Saturday. Next action: set prices. Approve?
+>
+> **You:** Approved.
+
+**Save** the text into your own `CURRENT.md` if the assistant only had copies.
+
+## Scenario 2: A Project with a BizSpec
+
+A BizSpec holds the goal, rules and decisions for one topic, so you do not explain them again.
+
+**Set up the Project once,** in ChatGPT or Claude:
+
+1. Create a Project and **attach** your three files to it.
+2. **Paste** this into the Project's instructions:
+
+```text
+Read BRAIN.md, CURRENT.md and BIZSPEC_INDEX.md first, and follow the rules in BRAIN.md.
+```
+
+**Paste** into a new chat in the Project, with nothing attached:
+
+```text
+Create a BizSpec for: online cake orders. Ask me about anything unclear.
+```
+
+> **Assistant:** Do you deliver, and how much notice do you need?
+>
+> **You:** No delivery. 48 hours.
+>
+> **Assistant:** Here is the draft of 001 - Online Cake Orders and the line for BIZSPEC_INDEX.md. Approve?
+>
+> **You:** Approved.
+
+**Save** both yourself if the assistant cannot write to your files:
+
+- the BizSpec, as `BizSpecs/001 - Online Cake Orders/001 - Online Cake Orders - BizSpec.md` in My Brain;
+- the new line, in your own `BIZSPEC_INDEX.md`. If the Project holds uploaded copies, replace the file there too.
+
+**A week later,** open a new chat in the Project. If Drive is not connected, attach the BizSpec to that chat. **Paste:**
+
+```text
+Can a customer order a cake for tomorrow? Check BizSpec 001.
+```
+
+> **Assistant:** No. BizSpec 001 requires 48 hours' notice.
+
+## Scenario 3: ChatGPT writes, Claude reviews
+
+This follows on from scenario 2, so BizSpec 001 exists. You carry the files between the two apps. They do not message each other in the background.
+
+**1. In ChatGPT, write.** Attach your three files and BizSpec 001, or pick them from Drive. **Paste:**
+
+```text
+Read my Brain files. You are the writer. Draft the cake order page from BizSpec 001.
+```
+
+> **ChatGPT:** Draft: "Order today, collect tomorrow..."
+
+Save the draft as a file, for example `Outputs/order-page.md` in My Brain.
+
+**2. In the same chat, hand it over. Paste:**
+
+```text
+Hand this to Claude as reviewer, read-only. Task: check the order page against BizSpec 001.
+```
+
+> **ChatGPT:** Here is handoff AB-HO-0001. Attach it for Claude with your three files, BizSpec 001 and the draft page. Approve?
+>
+> **You:** Approved.
+
+If ChatGPT cannot write to your files, save the handoff yourself in `_System/Handoffs/` in My Brain. Create that folder the first time.
+
+**3. In Claude, review.** Open a new chat. Attach your three files, the handoff, BizSpec 001 and the draft page. **Paste:**
+
+```text
+You are the reviewer. Pick up handoff AB-HO-0001.
+```
+
+> **Claude:** AB-HO-0001. One mismatch: the page offers collection tomorrow, but BizSpec 001 requires 48 hours' notice. Proposed fix: "Order at least 48 hours ahead." I changed nothing.
+
+**4. Back in ChatGPT, fix it.** Copy Claude's whole answer. Type this line, paste the answer under it and send:
+
+```text
+Here is Claude's answer to AB-HO-0001. Store it, then show me the fix.
+```
+
+> **ChatGPT:** Stored as AB-HO-0001 - Return. Proposed fix for the page: "Order at least 48 hours ahead." Approve?
+>
+> **You:** Approved.
+
+If ChatGPT cannot write to your files, save both texts yourself.
+
+**Why read-only:** the reviewer can point out problems but cannot change your work. You decide what gets fixed.
+
+## Scenario 4: PC folder and Drive
+
+The folder on your PC is the main copy. Drive holds a second copy for when you are away. v0.1 does not sync them for you.
+
+**1. On your PC.** Open the My Brain folder in Codex or Claude Code. For Claude Code, open a terminal in that folder and run `claude`. There is nothing to attach. **Paste:**
+
+```text
+Read my Brain files. Where did we leave off, and what's next?
+```
+
+Then type your task, for example:
+
+```text
+Build the cake order page from BizSpec 001. You may create Outputs/order-page.html.
+```
+
+**2. Save. Paste:**
+
+```text
+Save a checkpoint. Show me the change first.
+```
+
+After you reply `Approved`, the agent updates `CURRENT.md` in the folder.
+
+**3. Before you leave.** Upload the new `CURRENT.md` to My Brain in Drive and replace the old one. Upload any other file that changed. Check that the folder has only one `CURRENT.md`.
+
+**4. Away from your PC.** Open ChatGPT or Claude, pick your three files from Drive and **paste:**
+
+```text
+Read my Brain files. Where did we leave off, and what's next?
+```
+
+> **Claude:** The order page is built. Next action: test it on a phone.
+
+**5. Back at the PC.** If you saved while you were away, copy that `CURRENT.md` into the PC folder before you start.
+
+# Part 4: Details
 
 ## Do I need a Project?
 
-No. Your Brain lives in your files. A Project only saves you from pointing to them in every chat.
+No. Your Brain lives in your files. A Project only saves you from adding them to every chat.
 
-| App | Project needed? | Without a Project | With a Project |
-|---|---|---|---|
-| ChatGPT | No, optional | [Set it once](#easiest-set-it-once-in-your-apps-instructions) in Custom Instructions, or point to the three files in each new chat. | Add the three files to the Project once, then start your chats inside it. |
-| Claude | No, optional | Point to the three files in each new chat through a connected Drive, or attach the latest copies. | Add the three files to the Project once, then start your chats inside it. |
-| Coding agents such as Claude Code or Codex | No | Open your My Brain folder in the agent and ask it to read the three files. See [On your PC](#on-your-pc). | Not needed. The folder does this job. |
+| App | Without a Project | With a Project |
+|---|---|---|
+| ChatGPT | Give each new chat the three files, or [set it once](#set-it-once-in-chatgpt). | Add the three files once, then start your chats inside it. |
+| Claude | Give each new chat the three files. | Add the three files once, then start your chats inside it. |
+| Codex or Claude Code | Open the My Brain folder. Nothing to attach. | Not needed. |
 
-Use this start prompt in every route. For your first test, use the prompt in the [restart test](#restart-test) instead.
+If a Project holds uploaded copies, replace `CURRENT.md` there after each save. If you use both ChatGPT and Claude, you do not need a Project in each. Point both at the same files.
 
-```
-Read BRAIN.md, CURRENT.md and BIZSPEC_INDEX.md from My Brain.
-Tell me where we left off and the next action. Then help me with: [your task]
-```
+## Set it once in ChatGPT
 
-### Easiest: set it once in your app's instructions
-
-If Google Drive is connected to the app, you can skip attaching files. Put a pointer to your Brain in the app's global instructions once. Every new chat then knows where to look.
+If Google Drive is connected, you can skip attaching files. Put a pointer to your Brain in ChatGPT's instructions once.
 
 1. Open each of your three files in Drive and copy its link.
-2. In ChatGPT on the web, open **Settings → Personalization → Custom instructions** and add this line under what is already there. Replace the three links with yours.
+2. In ChatGPT on the web, open **Settings → Personalization → Custom instructions**. Add this under what is already there, with your links:
 
-```
+```text
 My Brain: When I ask where we left off, or start a task, first read these three files from my Google Drive: BRAIN.md [link], CURRENT.md [link], BIZSPEC_INDEX.md [link]. Say whether you read live files. Then tell me where we left off and the next action.
 ```
 
 3. Open a new chat and type `Where did we leave off?`. The answer should quote your exact checkpoint line.
 
-This was tested in ChatGPT on the web. The Codex desktop app does not read these instructions, so in Codex use the start prompt or [open the folder](#on-your-pc). Claude's personal preferences have not been tested yet.
+This was tested in ChatGPT on the web. The Codex desktop app does not read these instructions. Claude's personal preferences have not been tested yet.
 
-Built-in memory can also help. In testing, fresh ChatGPT and Claude chats with Drive connected found the Brain from memory alone and quoted a detail that only existed in the file. Memory keeps only some things, so do not rely on it. Use the instructions above or the start prompt.
+Built-in memory can also help. In testing, fresh ChatGPT and Claude chats with Drive connected found the Brain from memory alone. Memory keeps only some things, so do not rely on it.
 
-### Without a Project (ChatGPT or Claude)
+## What has been tested
 
-1. Open a new chat.
-2. Add the three files to your first message. Attach them from your computer, or pick them from Google Drive if it is connected.
-3. Paste the start prompt into the same message and send it.
-4. Before you leave, paste the [checkpoint prompt](../prompts/checkpoint.md). If the assistant cannot write to your files, copy its text into your own `CURRENT.md` and save it.
-5. Next time, repeat from step 1 with the latest files.
+**Short prompts.** On 29 December 2026, fresh Claude sessions tried them with made-up bakery files. They covered start, save, create a BizSpec, hand over, pick up and bring back an answer. Claude showed each change to your existing files before making it, saved the handoff only after approval, and as reviewer changed nothing. One session had only copies and gave back the full `CURRENT.md` to save by hand.
 
-### With a Project (ChatGPT or Claude)
+**Not tested yet:**
 
-1. Create a Project and add the three files to its files or knowledge.
-2. Set the Project instructions to `Read BRAIN.md, CURRENT.md and BIZSPEC_INDEX.md. Tell me where we left off and the next action before starting my task. Stop if a file is missing.`
-3. Start each new chat inside the Project. Check that it sees the latest checkpoint before giving it your task.
-4. Save before you leave, as in step 4 above. If the Project holds uploaded copies, replace `CURRENT.md` there after each save.
+- the short prompts in ChatGPT or Codex;
+- the short prompts in the Claude app itself, inside a Project or through a connected Drive;
+- recovery after a real chat freeze or an interrupted save.
 
-### On your PC
-
-Coding agents such as Codex and Claude Code read your files straight from your computer. Use them with a [local folder](#local-folder) or a folder synced from Drive.
-
-1. Open your My Brain folder in the agent, or name its full path in your first message, such as `C:\Users\you\Documents\My Brain`. There is nothing to attach.
-2. Paste the start prompt as your first message.
-3. Before you leave, use the [checkpoint prompt](../prompts/checkpoint.md). With your approval, the agent can edit `CURRENT.md` in the folder.
-
-Tested on Windows with the Codex desktop app and with Claude Code. Each read the checkpoint from the local folder and saved a new one there, and Claude Code picked up the checkpoint that Codex had saved.
-
-### Switching between ChatGPT and Claude
-
-Save in one app, then continue in the other. This works because both read and write the same files.
-
-1. In the first app, finish your work and save with the [checkpoint prompt](../prompts/checkpoint.md). Ask it to add a line to a short save log in `CURRENT.md` naming the app.
-2. Open a new chat in the other app. Use the start prompt or your saved instructions.
-3. Check that it quotes the new checkpoint and names the app that saved last.
-
-In testing, ChatGPT saved a checkpoint to Drive and a fresh Claude chat read it exactly. Then Claude saved, and a fresh ChatGPT chat read Claude's checkpoint exactly.
-
-When you save, update every line that changed, including the open question. One test save left an answered question in place, and the next app reported it as still open.
-
-An attached file is a copy. Changes made in the chat do not reach your own file until you or the assistant saves them there.
-
-If you work in both ChatGPT and Claude, you do not need a matching Project in each. Point both at the same files.
+**Earlier tests with longer prompts,** on 26 December 2026: ChatGPT and Claude each read the other's checkpoint from Drive. Codex and Claude Code each read and saved a local folder on Windows.
 
 ## Google Drive
 
@@ -146,27 +358,23 @@ git show HEAD:CURRENT.md
 
 ## Restart test
 
-In a new conversation with access to the three files, paste this prompt.
+Use the made-up workshop in `CURRENT.md`. Give a new chat your three files and paste:
 
 ```text
-Read BRAIN.md, CURRENT.md and BIZSPEC_INDEX.md from My Brain.
-Tell me whether you read live files or snapshots.
-What have we finished, what is still open and what should I do next?
-Read only. If anything is missing, name the missing file and stop.
+Read my Brain files. Where did we leave off, and what's next?
 ```
 
 Expect five minutes reserved for introductions, an open choice of discussion example and one ten-minute feedback exercise to draft.
 
-1. Outside the chat, change the word `initial` on the checkpoint line in `CURRENT.md` to a phrase you choose. Keep that phrase out of the prompt.
-2. Save it to your selected storage and reopen the saved version. For Git, commit the change. For Drive, verify the file in Drive.
-3. Start another conversation with no previous transcript. Point it to the same files or attach the latest copies. Try another provider if you have access.
+1. Outside the chat, change the word `initial` on the checkpoint line in `CURRENT.md` to a phrase you choose. Do not type that phrase in any chat.
+2. Save the file and reopen it to check. For Git, commit the change. For Drive, check the file in Drive.
+3. Open another new chat, give it the updated files and paste:
 
 ```text
-Read the three files from My Brain again. Tell me the exact checkpoint
-and the next action. Name your source. Stop if you cannot verify them.
+Read my Brain files again. What is the exact checkpoint, and what's next?
 ```
 
-**Pass** means the answer includes the exact new phrase and the feedback exercise. Record whether this worked from a live source or from a snapshot. If the phrase is missing, preserve both versions and check the source before restoring anything.
+**Pass** means the answer includes your exact phrase and the feedback exercise. If the phrase is missing, keep both versions and check the source before restoring anything.
 
 ## Troubleshooting
 
@@ -179,15 +387,11 @@ and the next action. Name your source. Stop if you cannot verify them.
 | The assistant opens the wrong `CURRENT.md` | Drive may hold more than one file with that name. Give links to your three files instead of names, or keep a unique folder name. |
 | Drive and local copies disagree | Preserve both. Compare their contents and decide which change to keep in the primary copy. |
 
-## Start real work
-
-Replace the workshop with one objective, what is finished, a blocker and one next action. Reuse the [checkpoint prompt](../prompts/checkpoint.md) before leaving a chat. Never save secrets or an entire transcript by default.
-
-As work grows, use the [full folder layout](../templates/brain/README.md), [setup prompt](../prompts/setup.md) and [handoff protocol](brain-protocol.md). Keep the same three starting files. Add deeper records only when useful.
+When you need more structure, use the [full folder layout](../templates/brain/README.md), the [setup prompt](../prompts/setup.md) and the [handoff protocol](brain-protocol.md). Keep the same three starting files.
 
 ## More prompts
 
-Copy these into a chat when you need them. They assume the full folder layout.
+Copy these into a chat when you need them. They are longer, assume the full folder layout and do not need the rules in `BRAIN.md`.
 
 | When you want to | Prompt |
 |---|---|

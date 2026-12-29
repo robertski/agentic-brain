@@ -29,16 +29,17 @@ class StarterTests(unittest.TestCase):
         pattern = r"```text\n(.*?)\n```"
         prompts = re.findall(pattern, readme, re.S)
         self.assertEqual(len(prompts), 2)
-        self.assertEqual(prompts, re.findall(pattern, guide, re.S))
+        for prompt in prompts:
+            self.assertIn(prompt, re.findall(pattern, guide, re.S))
 
-    def test_example_prompts_match(self):
-        page = (ROOT / "docs/see-it-in-action.md").read_text(encoding="utf-8")
-        prompts = {p.stem: p.read_text(encoding="utf-8") for p in (ROOT / "prompts").glob("*.md")}
-        for name in ("checkpoint", "create-bizspec"):
-            text = re.search(r"```text\n(.*?)\n```", prompts[name], re.S).group(1)
-            self.assertIn(text.replace("[topic]", "online cake orders"), page)
-        for name in ("create-handoff", "receive-handoff"):
-            self.assertIn(prompts[name].split("\n", 1)[1].strip(), page)
+    def test_short_prompts_have_rules(self):
+        """Short prompts only work when BRAIN.md carries the matching rules."""
+        rules = (START / "BRAIN.md").read_text(encoding="utf-8")
+        for heading in ("Start a chat", "Save a checkpoint", "Create a BizSpec",
+                        "Hand work to another assistant"):
+            self.assertIn("## " + heading + "\n", rules)
+        for rule in ("Wait for my approval", "Reopen it and confirm", "Never say something is saved"):
+            self.assertIn(rule, rules)
 
     def test_restart(self):
         with tempfile.TemporaryDirectory() as tmp:

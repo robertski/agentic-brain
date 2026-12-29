@@ -1,6 +1,8 @@
 # Save a checkpoint
 
-For the three-file starter, paste this into your chat.
+If your `BRAIN.md` has a "Save a checkpoint" section, just say: `Save a checkpoint. Show me the change first.`
+
+If it does not, paste this into your chat.
 
 ```text
 Summarize our objective, completed work, open questions and next action.
