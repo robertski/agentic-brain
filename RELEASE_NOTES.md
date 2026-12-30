@@ -43,7 +43,7 @@ Later tests on 26 December 2026, each with a secret checkpoint phrase that was o
 
 Local tests cover a fresh Git checkout, interrupted writes and delayed acknowledgements. The [interaction fixture](tools/interaction-harness/README.md) uses synthetic storage. A real application may behave differently.
 
-The starter `BRAIN.md` holds the save, BizSpec and handoff rules, so prompts are short. On 29 December 2026 fresh Claude sessions followed them correctly with made-up files. On 30 December 2026 fresh Claude sessions tried 36 features the same way. 35 passed at first, and the last one passed after a wording fix. See [what has been tested](docs/tested.md).
+The starter `BRAIN.md` holds the save, BizSpec and handoff rules, so prompts are short. On 29 December 2026 fresh Claude sessions followed them correctly with made-up files. On 30 December 2026 fresh Claude sessions tried 36 features the same way. 35 passed at first, and the last one passed after a wording fix. All 36 passed again with the final starter rules. See [what has been tested](docs/tested.md).
 
 These cases are not tested yet:
 

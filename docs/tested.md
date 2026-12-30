@@ -17,7 +17,12 @@ One pass shows that it worked once. Assistants do not always answer the same way
 
 **First save from the README.** On 30 December 2026, fresh Claude sessions followed the three steps with uploaded copies of the starter. They gave the next action, showed the change, and after approval gave the full `CURRENT.md`. A new session with that file gave the right decision, next action and checkpoint. The approval step ran as a separate session. This was not run in a real browser chat.
 
-**After the starter rules were simplified.** The same day, 11 of the 36 feature tests below were repeated with the new `BRAIN.md`: start, save, BizSpecs, handoffs, finding unfinished chats and making it yours. All 11 passed.
+**Full run on the current files.** On 30 December 2026, all 36 feature tests listed further down were repeated with the simplified `BRAIN.md`, plus one test of the README's three steps. All 37 passed with fresh Claude Sonnet sessions in Claude Code, one try each, with made-up files.
+
+- In the six tests with an `Approved` step, a new session continued from the text of the first part.
+- In the README test, the files were pasted into the message, not attached in a real browser chat.
+- Google Drive, the Claude app, ChatGPT and Codex were not part of this run.
+- After the run, the [setup prompt](../prompts/setup.md) got the exact folder layout for BizSpecs. A repeat of that one test passed.
 
 **Short prompts.** On 29 December 2026, fresh Claude sessions tried them with made-up files. They covered start, save, create a BizSpec, hand over, pick up and bring back an answer. Claude showed each change to your existing files before making it, saved the handoff only after approval, and as reviewer changed nothing. One session had only copies and gave back the full `CURRENT.md` to save by hand.
 
@@ -55,7 +60,7 @@ An earlier session with only a reminder line also offered a checkpoint after a d
 
 Each case was tried once. The first folder name can differ between chats: one chose `Shop`, another `Contracts`. Later documents should reuse a folder that fits. An assistant can still misjudge a document, so look at what it says it filed.
 
-**Feature by feature.** On 30 December 2026, fresh Claude Sonnet sessions tried 36 features with made-up files in a computer folder, usually once each. 35 passed at first. Sending a Brain Channel message failed because new messages went in the wrong folder. After a wording fix, it passed too. New in this run:
+**Feature by feature, first run.** Earlier on 30 December 2026, fresh Claude Sonnet sessions tried 36 features with made-up files in a computer folder, usually once each. 35 passed at first. Sending a Brain Channel message failed because new messages went in the wrong folder. After a wording fix, it passed too. New in this run:
 
 - the tidy-up prompt, and advice to get a second opinion in another app;
 - keeping a password out of a checkpoint;

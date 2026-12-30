@@ -29,7 +29,7 @@ Help me initialize one canonical Agentic Brain.
    - BIZSPEC_INDEX.md
 5. Keep BRAIN_SPEC.md, BizSpecs, decisions, sessions, handoffs, history, and evidence on demand.
 6. Keep the three hot files compact, targeting about 2,000 words combined or less.
-7. Create BizSpecs as one continuous Brain-wide numbered sequence.
+7. Create BizSpecs as one continuous Brain-wide numbered sequence. Save each one as `BizSpecs/NNN - Name/NNN - Name - BizSpec.md`, starting at 001, and list it in BIZSPEC_INDEX.md.
 8. Do not copy full conversation history into the Brain.
 ```
 
