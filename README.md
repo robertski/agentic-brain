@@ -55,7 +55,8 @@ Then do the same as in step 3: reply `Approved` and put the new text in your own
 | | Claude | ChatGPT | Codex |
 |---|---|---|---|
 | Save, and work from files another app saved | Tested | Tested | Tested |
-| The short prompts on this page, filing and advice | Tested, mostly one try each | Not yet | Not yet |
+| The short prompts | Tested, mostly one try each | Tried by the owner, no recorded test | Not yet |
+| Filing documents and advice | Tested, mostly one try each | Not yet | Not yet |
 | Phone apps | Not yet | Not yet | Not applicable |
 
 The first row used longer prompts. See [all test results](docs/tested.md).

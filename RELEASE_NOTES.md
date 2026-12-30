@@ -7,7 +7,7 @@ Have you kept one chat open for a year because it is your memory? A chat is not 
 - **Pick up whenever you want.** Open a new chat tomorrow or next month and continue from your last save.
 - **Keep your documents in order.** The assistant can file a document you add and list it for later. Turn this on or off with one line. So far this is tested only with Claude.
 - **Get a tip when to switch.** It can suggest when to save, start a new chat or move to another app. You decide. So far this is tested only with Claude.
-- **Move between ChatGPT and Claude.** Each has read a checkpoint the other saved in Google Drive. The newer short prompts are tested only with Claude so far.
+- **Move between ChatGPT and Claude.** Each has read a checkpoint the other saved in Google Drive. The newer short prompts have recorded tests only with Claude so far. The owner has also tried them in ChatGPT.
 - **Own your data.** Your notes are plain files in your own storage, not locked inside one app.
 
 More reasons are in [Why use it](README.md#why-use-it).
@@ -47,7 +47,7 @@ The starter `BRAIN.md` holds the save, BizSpec and handoff rules, so prompts are
 
 These cases are not tested yet:
 
-- The short prompts in ChatGPT, Codex or the Claude app itself.
+- The short prompts in Codex or the Claude app itself. In ChatGPT the owner has tried them, but there is no recorded test.
 - Claude's personal preferences as the pointer to the Brain.
 - Either assistant recovering after a real chat freeze or a save that is really cut off.
 

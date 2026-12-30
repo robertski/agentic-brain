@@ -5,7 +5,7 @@ These are the recorded tests of the v0.1 preview. All of them used made-up files
 | | Claude | ChatGPT | Codex |
 |---|---|---|---|
 | Save, and work from files another app saved, with longer prompts | Passed | Passed | Passed |
-| The short prompts | Passed, mostly one try each | Not yet | Not yet |
+| The short prompts | Passed, mostly one try each | Tried by the owner, no recorded test | Not yet |
 | Filing documents, on and off | Passed, one try each | Not yet | Not yet |
 | Advice, on and off | Passed, one try each | Not yet | Not yet |
 | Private Git (beta) | Passed on one computer | Not checked | Not yet |
@@ -74,11 +74,11 @@ In five tests that needed the reply `Approved`, a new session continued from the
 
 The repositories were on one computer. This did not cover GitHub, two real computers or other apps.
 
-**Everyday use.** The owner of this project also uses Agentic Brain regularly on a Mac and in the cloud. That is personal experience, not one of the recorded tests here.
+**Everyday use.** The owner of this project also uses Agentic Brain regularly on a Mac and in the cloud. The owner has also tried the short prompts in ChatGPT. That is personal experience, not one of the recorded tests here.
 
 **Not tested yet:**
 
-- the short prompts, including the tidy-up prompt, in ChatGPT or Codex;
+- the short prompts, including the tidy-up prompt, in Codex, and in ChatGPT with a recorded test;
 - the short prompts in the Claude app itself, inside a Project or through a connected Drive;
 - the pointer note in the real settings of Claude, Claude Code and Codex, or inside a ChatGPT Project;
 - a recorded test of Claude Code on a PC or Mac with a Brain in Drive;
