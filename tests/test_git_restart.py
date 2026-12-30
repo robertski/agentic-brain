@@ -9,7 +9,7 @@ from uuid import uuid4
 
 def git(folder, *args):
     return subprocess.check_output(
-        ["git", "-c", "user.name=Workshop", "-c", "user.email=test@example.invalid",
+        ["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
          "-c", "commit.gpgSign=false", "-c", "core.autocrlf=false", *args],
         cwd=folder, text=True, stderr=subprocess.STDOUT, timeout=20).strip()
 
@@ -30,7 +30,7 @@ class GitRestart(unittest.TestCase):
                     current.write_text(current.read_text(encoding="utf-8").replace(
                         "Checkpoint: initial", "Checkpoint: " + marker), encoding="utf-8")
                     git(source, "add", "--", "CURRENT.md")
-                git(source, "commit", "-m", "Save workshop checkpoint")
+                git(source, "commit", "-m", "Save checkpoint")
                 bundle = "../" + marker + ".bundle"
                 git(source, "bundle", "create", bundle, "main")
                 git(reader, "pull", "--ff-only", bundle, "main")

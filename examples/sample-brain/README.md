@@ -1,8 +1,8 @@
 # Sample Brain (fictional)
 
-A small, made-up Brain showing what the three hot documents look like once filled in. **Lantern Studio** and everyone in it are fictional.
+A small, made-up Brain showing what the three hot documents look like once filled in. The **community garden** and Sam are fictional.
 
-Lantern Studio is a two-person design studio. Its owner runs one Brain across a ChatGPT Project and a Claude Project.
+This is what the plant sale from the [starter](../../starter/CURRENT.md) could grow into. Sam runs one Brain for the whole garden, across a ChatGPT Project, a Claude Project and a coding agent. You do not need this much to start.
 
 | File | Shows |
 |---|---|

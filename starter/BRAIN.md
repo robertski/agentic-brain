@@ -9,6 +9,8 @@
 
 These rules tell any assistant how to work with this Brain, so my requests can stay short.
 
+CURRENT.md says where I am now. BIZSPEC_INDEX.md lists my longer documents. A **BizSpec** is one document about one lasting topic, such as a project.
+
 ## Start a chat
 
 When I ask where we left off, read BRAIN.md, CURRENT.md and BIZSPEC_INDEX.md in this order.
@@ -36,7 +38,7 @@ Leave out secrets and full transcripts.
 
 ## Create a BizSpec
 
-A BizSpec is one document for a topic that lasts across chats. When I ask for one:
+When I ask for one:
 
 1. Take the next free number from BIZSPEC_INDEX.md. Ask me about anything you would have to guess.
 2. Draft it with status, goal, rules, approved decisions and open questions.
@@ -82,5 +84,3 @@ Save it as `_System/Handoffs/AB-HO-NNNN - Name.md`. Then list the files I need t
 When you pick up a handoff, read it and the files it names. If one is missing, name it and stop. Do only that task and stay inside its limits. Start your answer with the handoff ID and the files you read. Then give your findings and any proposed changes. They are proposals until I approve them.
 
 When I bring back an answer, save it next to the handoff as `AB-HO-NNNN - Return.md`. Show me any change it leads to and wait for my approval.
-
-If this Brain has a SESSION_INDEX or HANDOFF_INDEX, keep them up to date and use the full handoff template.

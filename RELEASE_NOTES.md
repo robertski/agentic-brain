@@ -7,7 +7,7 @@ Have you kept one chat open for a year because it is your memory? A chat is not 
 - **Pick up whenever you want.** Open a new chat tomorrow or next month and continue from your last save.
 - **Keep your documents in order.** The assistant can file a document you add and list it for later. Turn this on or off with one line. So far this is tested only with Claude.
 - **Get a tip when to switch.** It can suggest when to save, start a new chat or move to another app. You decide. So far this is tested only with Claude.
-- **Move between ChatGPT and Claude.** Each has read a checkpoint the other saved in Google Drive. The newer one-line prompts are tested only with Claude so far.
+- **Move between ChatGPT and Claude.** Each has read a checkpoint the other saved in Google Drive. The newer short prompts are tested only with Claude so far.
 - **Own your data.** Your notes are plain files in your own storage, not locked inside one app.
 
 More reasons are in [Why use it](README.md#why-use-it).
@@ -17,10 +17,10 @@ You choose what to save. Anything you did not save stays in the old chat.
 
 - Start with [three editable files](starter/) on Google Drive, in a local folder or in private Git.
 - [No Project required](docs/getting-started.md#do-i-need-a-project) in ChatGPT, Claude or a coding agent. A Project is optional.
-- [Test continuity](docs/getting-started.md#restart-test) with a phrase chosen outside the chat.
+- [Test continuity](docs/getting-started.md#test-it-any-time) with a phrase chosen outside the chat.
 - Use linked returns and a short lifecycle log for larger handoffs. A single small review can stay inline.
 - Read a [recorded example](examples/recorded-session.md) of a save and a new chat picking it up. The replies are real and the data is made up.
-- Use [fictional examples](examples/sample-brain/) to explore multi-session work without personal data.
+- See [a larger filled-in example](examples/sample-brain/README.md) for work across several chats.
 
 This preview is a protocol and starter kit. Storage, model access and permissions are user-managed. Git support consists of manual commands. Automatic synchronization, continuous background messaging and recovery of unsaved chat content are outside this preview.
 
@@ -43,11 +43,11 @@ Later tests on 26 December 2026, each with a secret checkpoint phrase that was o
 
 Local tests cover a fresh Git checkout, interrupted writes and delayed acknowledgements. The [interaction fixture](tools/interaction-harness/README.md) uses synthetic storage. A real application may behave differently.
 
-The starter `BRAIN.md` now holds the save, BizSpec and handoff rules, so prompts are one line each. On 29 December 2026 fresh Claude sessions followed them correctly with made-up files. On 30 December 2026 fresh Claude sessions tried 36 features the same way. 35 passed at first, and the last one passed after a wording fix. See [what has been tested](docs/getting-started.md#what-has-been-tested).
+The starter `BRAIN.md` holds the save, BizSpec and handoff rules, so prompts are short. On 29 December 2026 fresh Claude sessions followed them correctly with made-up files. On 30 December 2026 fresh Claude sessions tried 36 features the same way. 35 passed at first, and the last one passed after a wording fix. See [what has been tested](docs/tested.md).
 
 These cases are not tested yet:
 
-- The one-line prompts in ChatGPT, Codex or the Claude app itself.
+- The short prompts in ChatGPT, Codex or the Claude app itself.
 - Claude's personal preferences as the pointer to the Brain.
 - Either assistant recovering after a real chat freeze or a save that is really cut off.
 

@@ -1,4 +1,4 @@
-# BizSpec Index - Lantern Studio (fictional example)
+# BizSpec Index - Community Garden (fictional example)
 
 ## Permanent hot documents
 
@@ -12,25 +12,25 @@
 
 | Document | Read when |
 |---|---|
-| BRAIN SPEC | Overall studio direction or cross-cutting scope is in question |
+| BRAIN SPEC | Overall garden direction or cross-cutting scope is in question |
 | DECISIONS | An approved decision may constrain the task |
 
 ## BizSpecs
 
-001 - Client Onboarding Kit
+001 - Plant Sale
 - Status: Approved (v1.2)
-- Read when: intake, contracts, kickoff checklist
-- Spec: `BizSpecs/001 - Client Onboarding Kit/001 - Client Onboarding Kit - BizSpec`
+- Read when: prices, growers, drop-off, sale day
+- Spec: `BizSpecs/001 - Plant Sale/001 - Plant Sale - BizSpec`
 
-002 - Pricing Model
+002 - Membership Fees
 - Status: Draft, paused
-- Read when: quotes, packages, rates
-- Spec: `BizSpecs/002 - Pricing Model/002 - Pricing Model - BizSpec`
+- Read when: fees, plots, waiting list
+- Spec: `BizSpecs/002 - Membership Fees/002 - Membership Fees - BizSpec`
 
-003 - Website Relaunch
+003 - Garden Website
 - Status: Active
-- Read when: site structure, case-study layout, launch plan
-- Spec: `BizSpecs/003 - Website Relaunch/003 - Website Relaunch - BizSpec`
+- Read when: site structure, sale page, launch plan
+- Spec: `BizSpecs/003 - Garden Website/003 - Garden Website - BizSpec`
 
 ## System / cold context
 

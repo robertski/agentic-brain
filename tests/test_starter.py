@@ -20,7 +20,7 @@ class StarterTests(unittest.TestCase):
         self.assertLessEqual(len(" ".join(data.values()).split()), 2000)
         self.assertIn("Read only by default", data["BRAIN.md"])
         self.assertEqual(data["CURRENT.md"].count("Checkpoint: initial"), 1)
-        for phrase in ("five minutes", "Which example", "ten-minute exercise"):
+        for phrase in ("Eleven growers", "cards, or cash only", "how buyers will pay"):
             self.assertIn(phrase, data["CURRENT.md"])
 
     def test_first_prompts_match(self):
@@ -42,11 +42,17 @@ class StarterTests(unittest.TestCase):
         for rule in ("Wait for my approval", "Reopen it and confirm", "Never say something is saved"):
             self.assertIn(rule, rules)
 
-    def test_personalized_example_keeps_rules(self):
-        """The sample adds personal sections; the starter rules stay word for word."""
+    def test_personalized_example_matches_starter(self):
+        """The sample shows only what differs: the starter's own top lines and new sections."""
         rules = (START / "BRAIN.md").read_text(encoding="utf-8")
         sample = (ROOT / "examples/personalized-brain.md").read_text(encoding="utf-8")
-        self.assertIn(rules[rules.index("## Start a chat"):].strip(), sample)
+        blocks = re.findall(r"```markdown\n(.*?)\n```", sample, re.S)
+        self.assertEqual(len(blocks), 2)
+        fields = re.compile(r"^- ([^:\n]+):", re.M)
+        self.assertEqual(fields.findall(blocks[0]), fields.findall(rules)[:len(fields.findall(blocks[0]))])
+        for heading in re.findall(r"^## (.+)$", blocks[1], re.M):
+            self.assertNotIn("## " + heading + "\n", rules)
+        self.assertIn("## Start a chat\n", rules)
 
     def test_restart(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -62,7 +68,7 @@ class StarterTests(unittest.TestCase):
                  "from pathlib import Path; print(Path('CURRENT.md').read_text(encoding='utf-8'))"],
                 cwd=folder, text=True, timeout=15)
             self.assertIn(marker, read)
-            self.assertIn("ten-minute exercise", read)
+            self.assertIn("how buyers will pay", read)
             self.assertNotIn(marker, (START / "CURRENT.md").read_text(encoding="utf-8"))
 
     def test_links(self):

@@ -1,10 +1,15 @@
 # Work index
 
-Start with BRAIN.md for the rules and CURRENT.md for the latest checkpoint.
-There are no additional files to open for the workshop example.
+This file lists your longer documents, so an assistant can find them. It is empty for now.
 
-## Add later
+## BizSpecs
 
-A BizSpec is a document for a topic that lasts across chats.
-When you add one, give it a stable number, a title and a path or link here.
-Keep credentials, private keys and account recovery details out of this workspace.
+A BizSpec is one document about one lasting topic, such as a project. Each gets a number, a title and a path or link here.
+
+None yet.
+
+## My documents
+
+None yet.
+
+Keep passwords, private keys and account recovery details out of these files.

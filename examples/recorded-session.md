@@ -1,8 +1,8 @@
 # A recorded example
 
-This is a real recording with made-up data. Sam, Priya and the plant sale are invented. The replies are word for word, and the file is what was actually saved.
+Sam is planning a plant sale. On 9 March, Sam decides how buyers will pay and saves a checkpoint. On 20 March, Sam opens a brand-new chat and asks what is next. The new chat knows about the card reader, the price and the 26 March deadline, because they are in the file.
 
-**How it was recorded:** on 30 December 2026, with fresh Claude Sonnet sessions and a Brain in a computer folder. The sessions were told to act as the Claude app and were given the dates below. The first chat was run as two sessions: the second got the text of the first and Sam's `Approved.` ChatGPT and Codex were not part of this recording.
+Sam, Priya and the sale are made up. Claude's replies and the saved file are real, word for word.
 
 ## Before
 
@@ -18,8 +18,6 @@ Sam's `CURRENT.md`:
 - Checkpoint: 2 March, tomato trays
 - Last verified: 2 March
 ```
-
-`BRAIN.md` was the [starter](../starter/BRAIN.md) with only the owner, storage and location filled in.
 
 ## Chat 1, 9 March: decide and save
 
@@ -106,4 +104,11 @@ This session got only the prompt and the folder. It did not see chat 1.
 >
 > If it helps, I can draft the message to the growers.
 
-Your replies will be worded differently. Check that the checkpoint and next action match your file. See [what has been tested](../docs/getting-started.md#what-has-been-tested) for the other apps.
+## How it was recorded
+
+- On 30 December 2026, with fresh Claude Sonnet sessions and a Brain in a computer folder. The sessions were told to act as the Claude app and were given the dates above.
+- Chat 1 ran as two sessions. The second one got the text of the first and Sam's `Approved.`
+- `BRAIN.md` was the starter of that day, with only the owner, storage and location filled in. Two passages about BizSpecs and handoffs have been simplified since.
+- ChatGPT and Codex were not part of this recording. See [what has been tested](../docs/tested.md).
+
+Your replies will be worded differently. Check that the checkpoint and next action match your file.

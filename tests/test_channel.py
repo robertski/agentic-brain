@@ -14,7 +14,7 @@ created_at: 2026-03-01T14:10:00Z
 expires_at: 2026-03-08T14:10:00Z
 pointers: none
 body:
-The workshop is ready."""
+The plant list is ready."""
 
 
 class ChannelTests(unittest.TestCase):
@@ -34,12 +34,12 @@ class ChannelTests(unittest.TestCase):
         for old, new in (("141000Z", "141001Z"), ("channel_id: CH-0001", "channel_id: CH-0002"),
                          ("reply_to: CH-0001", "reply_to: CH-0002"), (" ASK", " ACK"),
                          ("03-08", "02-28"), ("14:10:00Z", "14:10:00"),
-                         ("pointers: none", "to_session: other"), ("The workshop is ready.", "")):
+                         ("pointers: none", "to_session: other"), ("The plant list is ready.", "")):
             with self.subTest(old=old), self.assertRaises(ValueError):
                 check(MESSAGE.replace(old, new), NOW)
 
     def test_ack(self):
-        ack = MESSAGE.replace("ANSWER", "ACK").replace("The workshop is ready.", "")
+        ack = MESSAGE.replace("ANSWER", "ACK").replace("The plant list is ready.", "")
         self.assertTrue(check(ack, NOW).endswith("ACK"))
         with self.assertRaises(ValueError):
             check(ack.replace(" ASK", " ACK"), NOW)
