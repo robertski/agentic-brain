@@ -73,7 +73,7 @@ To connect Drive:
 | Codex | Open **Plugins**, search for Google Drive, install it and sign in. In the terminal, type `/plugins`. |
 | Claude Code | Sign in with your Claude account. It then uses the connectors you added in Claude. Type `/mcp` to check. |
 
-Connected does not always mean the app can save. Some connections only read, or cannot edit a file they did not create. Do a test save in Step 4. If it cannot save, it gives you the text to paste in yourself.
+Connected does not always mean the app can save. Some connections only read, or cannot edit a file they did not create. After Step 4, paste `Save a checkpoint. Show me the change first.` in each app and check the file in Drive. If the app cannot save, it gives you the text to paste in yourself.
 
 **Why only one:** two copies drift apart, and then you do not know which one is right. If you want a computer folder and Drive to match, that needs another tool. See [Keep a PC and Drive in sync](#keep-a-pc-and-drive-in-sync).
 
