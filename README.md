@@ -20,13 +20,15 @@ Agentic Brain is a starter kit of Markdown files, prompts and handoff templates.
 
 1. Download this repository using **Code → Download ZIP**, then extract it.
 2. Copy only the [starter](starter/) folder to your own private location. Rename the copy **My Brain**. Keep your working files outside this distribution repository.
-3. Choose **one** home for the working copy.
+3. Choose **one** home for the working copy. Agentic Brain does not sync between homes.
 
-| Where you work | First step | Guide |
-|---|---|---|
-| Google Drive | Upload My Brain to a private folder. Point your assistant to the three files. | [Drive setup](docs/getting-started.md#google-drive) |
-| Local files | Open My Brain in a file-aware assistant or attach the files manually. | [Local setup](docs/getting-started.md#local-folder) |
-| Git | Initialise a separate repository in My Brain. Keep any remote private. | [Git setup](docs/getting-started.md#private-git) |
+| Home | Choose it when | Works with | Guide |
+|---|---|---|---|
+| Google Drive | You use several apps, or your phone | ChatGPT, Claude, Codex and Claude Code, once each is connected to Drive | [Drive setup](docs/getting-started.md#google-drive) |
+| Folder on your PC or Mac | You only use coding agents on one computer | Codex and Claude Code on that computer | [Local setup](docs/getting-started.md#local-folder) |
+| Private Git (beta) | You know Git and want version history | Codex and Claude Code, with manual Git commands | [Git setup](docs/getting-started.md#private-git) |
+
+Not sure? Choose Google Drive. See [how to connect each app](docs/getting-started.md#step-3-choose-one-home).
 
 **Do I need a Project?** No. Any chat that can open your three files works. In ChatGPT or Claude, a Project is a convenience that saves you from pointing to the files each time. Coding agents use the folder itself. Without one, attach the files and paste the prompt in the first message of each new chat. See [the steps for each app](docs/getting-started.md#do-i-need-a-project).
 

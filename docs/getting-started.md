@@ -10,6 +10,14 @@ This guide takes you from download to daily use. Each step says what to do and w
 | [CURRENT.md](../starter/CURRENT.md) | Where you are now: goal, what is done, what is open, next action. |
 | [BIZSPEC_INDEX.md](../starter/BIZSPEC_INDEX.md) | A list of your longer documents, so an assistant can find them. |
 
+**Choose one home first.** Your three files live in one place, called their home. Agentic Brain does not copy or sync files between homes.
+
+- **You use several apps, or your phone:** choose **Google Drive** and connect each app to it.
+- **You only use Codex or Claude Code on one computer:** choose **a folder on your PC or Mac**.
+- **You know Git and want version history:** choose **private Git**. This is still beta.
+
+[Step 3](#step-3-choose-one-home) shows which apps work with each home.
+
 ## All the prompts
 
 | When | Paste this |
@@ -46,13 +54,28 @@ Leave `CURRENT.md` as it is for now. It holds a made-up workshop that you use fo
 
 ## Step 3. Choose one home
 
-| Home | Good for | Setup |
-|---|---|---|
-| Google Drive | ChatGPT and Claude, on any device | [Google Drive](#google-drive) |
-| A folder on your PC | Codex and Claude Code | [Local folder](#local-folder) |
-| Private Git | People who want version history | [Private Git](#private-git) |
+Pick one. The homes do not talk to each other.
 
-**Why only one:** two main copies drift apart. You can keep a second copy, but always know which one is the main one.
+| Home | Works with | Does not work with | Setup |
+|---|---|---|---|
+| Google Drive | ChatGPT and Claude on the web and phone, Codex and Claude Code. Connect each app to Drive once. | Any app that is not connected | [Google Drive](#google-drive) |
+| A folder on your PC or Mac | Codex and Claude Code on that same computer | ChatGPT and Claude on the web or phone, unless you attach the files each time | [Local folder](#local-folder) |
+| Private Git (beta) | Codex and Claude Code. You save and send changes with Git commands. | Saving from Claude chats, which can only read a GitHub repository. We have not checked ChatGPT. | [Private Git](#private-git) |
+
+**Not sure? Choose Google Drive.** It is the home that can reach all your apps.
+
+To connect Drive:
+
+| App | How to connect Drive |
+|---|---|
+| ChatGPT | Connect Google Drive in ChatGPT's settings. |
+| Claude | **Customize → Connectors → Google Drive → Connect** |
+| Codex | Open **Plugins**, search for Google Drive, install it and sign in. In the terminal, type `/plugins`. |
+| Claude Code | Sign in with your Claude account. It then uses the connectors you added in Claude. Type `/mcp` to check. |
+
+Connected does not always mean the app can save. Some connections only read, or cannot edit a file they did not create. Do a test save in Step 4. If it cannot save, it gives you the text to paste in yourself.
+
+**Why only one:** two copies drift apart, and then you do not know which one is right. If you want a computer folder and Drive to match, that needs another tool. See [Keep a PC and Drive in sync](#keep-a-pc-and-drive-in-sync).
 
 ## Step 4. Check that it works
 
@@ -109,7 +132,8 @@ These use a made-up bakery. The chats are invented examples, not real transcript
 | [One chat](#scenario-1-one-chat) | You want to start now |
 | [A Project with a BizSpec](#scenario-2-a-project-with-a-bizspec) | You return to the same topic often |
 | [ChatGPT writes, Claude reviews](#scenario-3-chatgpt-writes-claude-reviews) | You want a second opinion |
-| [PC folder and Drive](#scenario-4-pc-folder-and-drive) | You work on a PC and also away from it |
+| [On your PC and away from it](#scenario-4-on-your-pc-and-away-from-it) | You use coding agents on a PC, and chats on your phone |
+| [One Brain for every project (beta)](#scenario-5-one-brain-for-every-project-beta) | You have many projects and want all BizSpecs in one place |
 
 ## Scenario 1: One chat
 
@@ -223,22 +247,22 @@ If ChatGPT cannot write to your files, save both texts yourself.
 
 **Why read-only:** the reviewer can point out problems but cannot change your work. You decide what gets fixed.
 
-## Scenario 4: PC folder and Drive
+## Scenario 4: On your PC and away from it
 
-The folder on your PC is the main copy. Drive holds a second copy for when you are away.
+You work on your PC with Codex or Claude Code, and on your phone with ChatGPT or Claude. All of them need the same Brain, so its **one home is Google Drive**. The files you build can stay in a normal folder on the PC.
 
-**Agentic Brain does not sync them.** Either copy the changed files yourself, as shown here, or let Google's own app do it. See [Keep a PC and Drive in sync](#keep-a-pc-and-drive-in-sync).
+**Before you start.** Connect Drive in each app you use, as shown in [Step 3](#step-3-choose-one-home). Then put a note in each app that says where My Brain is, as shown in [Scenario 5](#scenario-5-one-brain-for-every-project-beta). Without that note, add the links to your three files to the first message.
 
-**1. On your PC.** Open the My Brain folder in Codex or Claude Code. For Claude Code, open a terminal in that folder and run `claude`. There is nothing to attach. **Paste:**
+**1. On your PC.** Open the project folder in Codex or Claude Code. **Paste:**
 
 ```text
 Read my Brain files. Where did we leave off, and what's next?
 ```
 
-Then type your task, for example:
+Check that it says it reads the live files in Drive. Then type your task, for example:
 
 ```text
-Build the cake order page from BizSpec 001. You may create Outputs/order-page.html.
+Build the cake order page from BizSpec 001. You may create order-page.html in this folder.
 ```
 
 **2. Save. Paste:**
@@ -247,11 +271,9 @@ Build the cake order page from BizSpec 001. You may create Outputs/order-page.ht
 Save a checkpoint. Show me the change first.
 ```
 
-After you reply `Approved`, the agent updates `CURRENT.md` in the folder.
+After you reply `Approved`, the agent updates `CURRENT.md` in Drive. If it cannot, it gives you the text. Open `CURRENT.md` in Drive and replace the text yourself.
 
-**3. Before you leave.** Upload the new `CURRENT.md` to My Brain in Drive and replace the old one. Upload any other file that changed. Check that the folder has only one `CURRENT.md`.
-
-**4. Away from your PC.** Open ChatGPT or Claude, pick your three files from Drive and **paste:**
+**3. Away from your PC.** Open a new chat in ChatGPT or Claude on your phone and **paste:**
 
 ```text
 Read my Brain files. Where did we leave off, and what's next?
@@ -259,7 +281,11 @@ Read my Brain files. Where did we leave off, and what's next?
 
 > **Claude:** The order page is built. Next action: test it on a phone.
 
-**5. Back at the PC.** If you saved while you were away, copy that `CURRENT.md` into the PC folder before you start.
+**4. Back at the PC.** Start a new chat with the same prompt. There is nothing to copy, because every app used the same files.
+
+The phone sees your notes, not the page itself, because `order-page.html` is only on the PC. Put a file in Drive too if you need it while you are away.
+
+**If your home is a folder on the PC instead,** Codex and Claude Code work with it right away, but your phone cannot see it. Attach the three files to a chat when you need them there.
 
 ## Scenario 5: One Brain for every project (beta)
 
@@ -286,6 +312,8 @@ When I ask where we left off, name a BizSpec or ask you to save, read BRAIN.md, 
 Use those live files. Do not copy them into this project. If you cannot open them, tell me.
 This project's own instructions still apply to its code.
 ```
+
+If your home is Drive, replace the first line of the note with the links to your three files, and connect the app to Drive. See [Step 3](#step-3-choose-one-home).
 
 For ChatGPT and Claude, connect Google Drive and use the note in [Set it once in ChatGPT](#set-it-once-in-chatgpt). A web chat cannot open a folder on your PC.
 
@@ -376,17 +404,21 @@ The note was given to Claude directly in these tests. It was not loaded from an 
 - the short prompts in ChatGPT or Codex;
 - the short prompts in the Claude app itself, inside a Project or through a connected Drive;
 - the pointer note in the real settings of Claude, Claude Code and Codex, or inside a ChatGPT Project;
+- Claude Code in a terminal on a PC or Mac using a Brain in Drive, and saving changes to one;
+- the phone apps, a Mac, and private Git with these apps;
 - Google Drive for desktop keeping a PC folder and Drive in sync;
 - recovery after a real chat freeze or an interrupted save.
 
-**Earlier tests with longer prompts,** on 26 December 2026: ChatGPT and Claude each read the other's checkpoint from Drive. Codex and Claude Code each read and saved a local folder on Windows.
+**Earlier tests with longer prompts,** on 26 December 2026: ChatGPT and Claude each read the other's checkpoint from Drive. The Codex desktop app and Claude Code each read and saved a local folder on Windows.
+
+**Drive with the coding agents:** the Codex desktop app read and saved a test Brain in Drive on 26 December 2026. Claude Code in the cloud created that Brain and read it again on 30 December. These test files were Google Docs.
 
 ## Google Drive
 
 This route uses a regular Google Drive folder. You do not need a Google Cloud project or the gcloud CLI.
 
 1. Set the storage in your copy of `BRAIN.md` to Google Drive and the location to the intended folder path. In Drive, upload **My Brain** as a folder to a private location. Check who can access the parent folder before uploading.
-2. Confirm all three files appear once. Open them to check their contents. If your assistant can read only native Google Docs, create one Google Doc per file, keep its exact name and paste the text. Use a single active set of files.
+2. Confirm all three files appear once. Open them to check their contents. If your assistant can read only native Google Docs, create one Google Doc per file, keep its exact name and paste the text. Use a single active set of files. Our tests that saved from ChatGPT and Claude used Google Docs.
 3. In ChatGPT or Claude, use the Drive connection if available to select the three files. You can also give a connected assistant their private links. A link alone does not grant access. Avoid public sharing.
 4. If the assistant cannot open them, download the three current files and attach them to the chat. Treat those as snapshots. If sharing data with the provider is restricted, stay with an approved local tool.
 5. Run the [restart test](#restart-test). For Markdown files, edit the local copy and replace the existing file in Drive. Reopen it and confirm the new phrase. For native Docs, edit the existing document directly. Do not create a duplicate with the same name.
@@ -395,11 +427,11 @@ This route uses a regular Google Drive folder. You do not need a Google Cloud pr
 
 ## Keep a PC and Drive in sync
 
-Agentic Brain has no sync of its own. You have two choices.
+You do not need this if you [chose one home](#step-3-choose-one-home). Agentic Brain does not sync a computer folder with Drive. If you want both, you have two choices.
 
-**By hand.** Follow [Scenario 4](#scenario-4-pc-folder-and-drive). Copy the changed files after each save.
+**By hand.** Decide which copy is the main one. After each save, replace the older `CURRENT.md` with the new one, and copy any other file that changed. Before you start on the other side, check that it has the newest version and only one `CURRENT.md`.
 
-**With Google Drive for desktop.** This is Google's free app. Google says that edits on either side then appear on the other. We have not tested it with a Brain yet, so keep a backup at first.
+**With Google Drive for desktop.** This is Google's free app for Windows and Mac. Google says that edits on either side then appear on the other. We have not tested it with a Brain yet, so keep a backup at first.
 
 1. Install Drive for desktop and sign in with the account that holds My Brain.
 2. In the app, open **Settings → Preferences → Folders from Drive** and choose **Mirror files**. This keeps a real copy on your PC, also when you are offline. It copies everything in My Drive, so check your disk space first.
@@ -409,7 +441,7 @@ Agentic Brain has no sync of its own. You have two choices.
 Watch for three things:
 
 - **Save in one place at a time,** and let it finish syncing before you switch. If both sides changed, you can end up with two versions. Before you save, check that there is only one `CURRENT.md`.
-- **Keep the files as `.md`, not Google Docs.** On the PC, a Google Doc is only a link, so a coding agent cannot read its text.
+- **For this setup, keep the files as `.md`, not Google Docs.** On the PC, a Google Doc is only a link, so a coding agent cannot read its text.
 - **A chat may not be able to edit your file in Drive.** Some connections can only read files or create new ones. Then take the text it gives you and put it in the existing file yourself.
 
 See Google's pages on [mirroring and streaming](https://support.google.com/drive/answer/13401938?hl=en) and [the app's settings](https://support.google.com/drive/answer/13470231?hl=en).
@@ -424,6 +456,8 @@ See Google's pages on [mirroring and streaming](https://support.google.com/drive
 **A successful local test** reads the latest on-disk file. No Git installation is needed.
 
 ## Private Git
+
+**This home is still beta.** Our tests cover the Git commands, not daily use from several apps.
 
 Use this route for manual version history. You need Git and a configured commit identity. A hosted remote is optional.
 
