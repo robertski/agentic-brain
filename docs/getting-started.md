@@ -10,10 +10,11 @@ This guide takes you from download to daily use. Each step says what to do and w
 | [CURRENT.md](../starter/CURRENT.md) | Where you are now: goal, what is done, what is open, next action. |
 | [BIZSPEC_INDEX.md](../starter/BIZSPEC_INDEX.md) | A list of your longer documents, so an assistant can find them. |
 
-**Two things it does for you:**
+**Three things it does for you:**
 
 - **It remembers where you are.** You save a checkpoint, and any new chat continues from it.
 - **It keeps your documents in order.** Add a resume or a contract, and the assistant can file it and list it by itself. You can [turn this on or off](#keep-your-documents-organized).
+- **It gives you advice.** It tells you when to save, start a new chat, or switch to another app or model. See [Let it advise you](#let-it-advise-you).
 
 **Choose one home first.** Your three files live in one place, called their home. Agentic Brain does not copy or sync files between homes.
 
@@ -33,6 +34,7 @@ This guide takes you from download to daily use. Each step says what to do and w
 | Start a lasting topic | `Create a BizSpec for: [topic]. Ask me about anything unclear.` |
 | Let it file documents by itself | `Read my Brain files. Turn auto-file my documents on.` |
 | Stop that | `Read my Brain files. Turn auto-file my documents off.` |
+| Stop the tips | `Read my Brain files. Turn advice off.` |
 | Keep one document | `File this document in my Brain. Show me the folder, file name and catalog line first.` |
 | Use it later | `Read my Brain files. Find my [document]. [your question]` |
 | Hand work over | `Hand this to [assistant] as [role], read-only. Task: [task].` |
@@ -40,7 +42,7 @@ This guide takes you from download to daily use. Each step says what to do and w
 | Bring the answer back | `Here is the answer to [ID]. Store it, then show me the fix.` |
 | Change how it works for you | `Update BRAIN.md: [your change]. Show me the change first.` |
 
-These rely on the rules in `BRAIN.md`, so the assistant must be able to read that file. If your `BRAIN.md` is older and has no "Save a checkpoint" or "File my documents" section, copy the new sections from the [starter](../starter/BRAIN.md).
+These rely on the rules in `BRAIN.md`, so the assistant must be able to read that file. If your `BRAIN.md` is older and has no "Save a checkpoint", "File my documents" or "Give me advice" section, copy the new sections from the [starter](../starter/BRAIN.md).
 
 # Part 1: Set up once
 
@@ -133,13 +135,7 @@ Save a checkpoint. Show me the change first.
 
 **When to save:** after a decision, when you finish a step, before you switch apps and before you stop for the day.
 
-**Want a reminder?** The starter rules do not include one. You can add this line to your `BRAIN.md`:
-
-```text
-When we decide something important or finish a step, offer to save a checkpoint. Wait for my yes.
-```
-
-The assistant then offers a checkpoint, but it still needs your yes. It can forget, so ask for one yourself when something matters.
+**A reminder:** with [Advice](#let-it-advise-you) on, the assistant offers a checkpoint at good moments. It still needs your yes. It can forget, so ask for one yourself when something matters.
 
 Your app may also have its own built-in memory. That is separate. It does not update your Brain files.
 
@@ -216,6 +212,31 @@ It opens only that document and tells you which file it used.
 - When you have a newer version, say whether to keep the old one.
 - The assistant reads a document to file it or answer from it, so its text goes to that AI provider. Leave out passwords and ID numbers.
 - Some files are hard to read, such as scans and photos. Check important answers against the file.
+
+## Let it advise you
+
+The line `Advice: on` at the top of `BRAIN.md` lets the assistant give you a short tip when it would help:
+
+| Tip | When |
+|---|---|
+| Save a checkpoint | You decided something important or finished a step |
+| Start a new chat | The chat is long, or you change to a different main topic |
+| Switch to another app or model | You are near a usage limit, the task needs something this app cannot do, or a second opinion would help |
+| Tidy up | `CURRENT.md` is long, a topic needs its own BizSpec, or two files disagree |
+
+> **You:** I have almost no messages left here today. I also have ChatGPT.
+>
+> **Claude:** I suggest you continue in ChatGPT. Nothing new was decided here, so there is nothing to save first. Attach your three files and paste this.
+
+**It only advises.** You decide. It never switches, starts or saves anything because of a tip.
+
+**It has limits.** An assistant usually cannot see your usage or how full the chat is, so some tips are guesses. Tell it when you get a limit notice.
+
+For fewer tips, change the line to `Advice: off`, or paste:
+
+```text
+Read my Brain files. Turn advice off.
+```
 
 ## Limits and good habits
 
@@ -514,7 +535,14 @@ Built-in memory can also help. In testing, fresh ChatGPT and Claude chats with D
 
 The note was given to Claude directly in these tests. It was not loaded from an app's real settings.
 
-**Reminder line.** On 30 December 2026, one fresh Claude session had the optional reminder line in `BRAIN.md`. After a decision it offered a checkpoint, showed the change and saved nothing without a yes. One session does not show that it will always remember.
+**Advice.** On 30 December 2026, four fresh Claude sessions tried it with made-up files:
+
+- **On, new topic:** Claude pointed out unsaved work, suggested a checkpoint and a new chat, and still helped.
+- **On, near a usage limit:** it suggested the other app the user had, with steps and a prompt to paste.
+- **On, a small question:** it answered without a tip.
+- **Off, new topic:** it gave no tip.
+
+An earlier session with only a reminder line also offered a checkpoint after a decision. Advice in a really long chat, and about models or tidying up, is not tested.
 
 **Your own documents.** On 30 December 2026, fresh Claude sessions filed and used a made-up PDF resume, in a local folder and in a separate Drive folder:
 

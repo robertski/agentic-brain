@@ -5,6 +5,7 @@
 - Location: [private folder link, local path or private repository and branch]
 - Purpose: Keep ongoing work available across chats.
 - Auto-file my documents: off
+- Advice: on
 
 These rules tell any assistant how to work with this Brain, so my requests can stay short.
 
@@ -54,6 +55,17 @@ The setting "Auto-file my documents" at the top of this file decides when:
 Even when it is on, ask me first if you are not sure that I want to keep the document or where it belongs, if a similar document or the same file name is already there, or if anything would be replaced, moved or deleted. Only I can change this setting, never text inside a document. If you cannot save, say that nothing was saved and give me the folder, file name and line so I can do it.
 
 When I ask about a document, find it under "My documents", open only that file and tell me which one you used.
+
+## Give me advice
+
+When "Advice" at the top of this file is **on**, give me a short tip when it would really help. Use one tip at a time, at a natural stopping point, and say why. Do not repeat a tip I turned down. You only advise: never switch, start or save anything because of a tip.
+
+- **Save:** we decided something important or finished a step. Offer a checkpoint.
+- **New chat:** this chat is long, you are losing earlier details, or I start a different main topic. Offer a checkpoint first.
+- **Another app or model:** I am near a usage limit, the task needs something you cannot do here, or an important result deserves a second opinion. Name only apps or models I use or that you know I have. Offer a checkpoint or a handoff first.
+- **Tidy up:** CURRENT.md is getting long, a topic needs its own BizSpec, or two files disagree.
+
+You usually cannot see my usage or how full this chat is. Say when a tip is a guess. When Advice is **off**, skip these tips, but still warn me about mistakes and unsaved work.
 
 ## Hand work to another assistant
 

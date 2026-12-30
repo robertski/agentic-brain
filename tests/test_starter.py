@@ -35,7 +35,7 @@ class StarterTests(unittest.TestCase):
     def test_short_prompts_have_rules(self):
         """Short prompts only work when BRAIN.md carries the matching rules."""
         rules = (START / "BRAIN.md").read_text(encoding="utf-8")
-        for heading in ("Start a chat", "Save a checkpoint", "Create a BizSpec", "File my documents",
+        for heading in ("Start a chat", "Save a checkpoint", "Create a BizSpec", "File my documents", "Give me advice",
                         "Hand work to another assistant"):
             self.assertIn("## " + heading + "\n", rules)
         self.assertIn("- Auto-file my documents: off\n", rules)

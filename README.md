@@ -6,6 +6,7 @@ Have you kept one chat open for a year because it is your memory? A chat is not 
 
 - **Pick up whenever you want.** Open a new chat tomorrow or next month and continue from your last save.
 - **Keep your documents in order.** Add a resume or a contract, and the assistant can file it and list it by itself, so any chat can find it later. You can [turn this on or off](docs/getting-started.md#keep-your-documents-organized).
+- **Get a tip when to switch.** It can suggest when to save, start a new chat or move to another app. You decide.
 - **Work across agents.** ChatGPT and Claude can share the same notes and hand work to each other.
 - **Own your data.** Your notes are plain files in your own storage. When a new agent comes out, point it at the same files.
 
@@ -69,6 +70,7 @@ A pass requires your new phrase and the same next task. If the answer is stale, 
 
 - [Save progress](docs/getting-started.md#3-save) or [hand the work to another agent](docs/getting-started.md#scenario-3-chatgpt-writes-claude-reviews).
 - [Explore a larger fictional workspace](examples/sample-brain/) and [add structured records](templates/brain/).
+- [See all features and what is planned](docs/roadmap.md).
 - [See how the pieces fit together](docs/working-model.md) and [which files to attach](docs/linking-files.md).
 - [Read the protocol](docs/brain-protocol.md), [review the architecture](docs/architecture.md) or [contribute](CONTRIBUTING.md).
 
