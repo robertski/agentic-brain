@@ -28,7 +28,7 @@ class StarterTests(unittest.TestCase):
                          (ROOT / "README.md", ROOT / "docs/getting-started.md")]
         pattern = r"```text\n(.*?)\n```"
         prompts = re.findall(pattern, readme, re.S)
-        self.assertEqual(len(prompts), 2)
+        self.assertEqual(len(prompts), 3)
         for prompt in prompts:
             self.assertIn(prompt, re.findall(pattern, guide, re.S))
 

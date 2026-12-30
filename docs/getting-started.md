@@ -1,8 +1,8 @@
 # Full instructions
 
-This guide takes you from download to daily use. Each step says what to do and why. If you only want the prompts, use the table below.
+This guide takes you from download to daily use. Each step says what to do and why. The [README](../README.md) is enough to get started. Come here for detail. If you only want the prompts, use the table below. To see real replies, read the [recorded example](../examples/recorded-session.md).
 
-**How it works:** a chat forgets, but a file does not. You keep three small files. A new chat reads them, works with you, and saves what changed. The next chat, in any app, starts from there.
+**How it works:** a chat forgets, but a file does not. You keep three small files. A new chat reads them, works with you, and saves what changed. The next chat that can open them starts from there.
 
 | File | What it holds |
 |---|---|
@@ -12,7 +12,7 @@ This guide takes you from download to daily use. Each step says what to do and w
 
 **Three things it does for you:**
 
-- **It remembers where you are.** You save a checkpoint, and any new chat continues from it.
+- **It remembers where you are.** You save a checkpoint, and a new chat with your files continues from it.
 - **It keeps your documents in order.** Add a resume or a contract, and the assistant can file it and list it by itself. You can [turn this on or off](#keep-your-documents-organized).
 - **It gives you advice.** It tells you when to save, start a new chat, or switch to another app or model. See [Let it advise you](#let-it-advise-you).
 
@@ -76,7 +76,7 @@ Pick one. The homes do not talk to each other.
 | A folder on your PC or Mac | Codex and Claude Code on that same computer | ChatGPT and Claude on the web or phone, unless you attach the files each time | [Local folder](#local-folder) |
 | Private Git (beta) | Codex and Claude Code. You or the agent run the Git commands. | Saving from Claude chats, which can only read a GitHub repository. We have not checked ChatGPT. | [Private Git](#private-git) |
 
-**Not sure? Choose Google Drive.** It is the home that can reach all your apps.
+**Not sure? Choose Google Drive.** It is the home that can reach the most apps. The phone apps are not tested yet.
 
 To connect Drive:
 
@@ -261,7 +261,7 @@ Read the suggestion with care. Keep a copy of the old file until you are sure no
 
 # Part 3: Five scenarios
 
-These use a made-up bakery. The chats are invented examples, not real transcripts, and your assistant will word things differently.
+These use a made-up bakery. The chats are invented examples, not real transcripts, and your assistant will word things differently. For real replies, see the [recorded example](../examples/recorded-session.md).
 
 | Scenario | Use it when |
 |---|---|

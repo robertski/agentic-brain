@@ -53,6 +53,8 @@ Git is an excellent storage provider and distribution mechanism, but Agentic Bra
 
 Multiple authorized ChatGPT, Claude, or other AI accounts may use the same external Brain. Account boundaries must not fragment canonical project knowledge.
 
-## Our promise
+## What we are working toward
 
 **Own your AI knowledge. Continue your work anywhere.**
+
+The [README](README.md#what-is-tested-so-far) says which apps are tested today.
