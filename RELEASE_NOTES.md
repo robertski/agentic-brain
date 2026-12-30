@@ -5,6 +5,7 @@
 Have you kept one chat open for a year because it is your memory? A chat is not memory. Long chats can get compressed, and details get lost. Here you decide what to save, and you can open it any time.
 
 - **Pick up whenever you want.** Open a new chat tomorrow or next month and continue from your last save.
+- **Keep your documents in order.** The assistant can file a document you add and list it for later. Turn this on or off with one line. So far this is tested only with Claude.
 - **Work across agents.** ChatGPT and Claude can share the same notes and hand work to each other.
 - **Own your data.** Your notes are plain files in your own storage. When a new agent comes out, point it at the same files.
 

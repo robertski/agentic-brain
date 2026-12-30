@@ -10,6 +10,11 @@ This guide takes you from download to daily use. Each step says what to do and w
 | [CURRENT.md](../starter/CURRENT.md) | Where you are now: goal, what is done, what is open, next action. |
 | [BIZSPEC_INDEX.md](../starter/BIZSPEC_INDEX.md) | A list of your longer documents, so an assistant can find them. |
 
+**Two things it does for you:**
+
+- **It remembers where you are.** You save a checkpoint, and any new chat continues from it.
+- **It keeps your documents in order.** Add a resume or a contract, and the assistant can file it and list it by itself. You can [turn this on or off](#keep-your-documents-organized).
+
 **Choose one home first.** Your three files live in one place, called their home. Agentic Brain does not copy or sync files between homes.
 
 - **You use several apps, or your phone:** choose **Google Drive** and connect each app to it.
@@ -26,7 +31,9 @@ This guide takes you from download to daily use. Each step says what to do and w
 | Save | `Save a checkpoint. Show me the change first.` |
 | Tidy up a long file | `CURRENT.md is getting long. Suggest what to remove and what to move to a BizSpec. Show me the change first.` |
 | Start a lasting topic | `Create a BizSpec for: [topic]. Ask me about anything unclear.` |
-| Keep a document | `File this document in my Brain. Show me the folder, file name and catalog line first.` |
+| Let it file documents by itself | `Read my Brain files. Turn auto-file my documents on.` |
+| Stop that | `Read my Brain files. Turn auto-file my documents off.` |
+| Keep one document | `File this document in my Brain. Show me the folder, file name and catalog line first.` |
 | Use it later | `Read my Brain files. Find my [document]. [your question]` |
 | Hand work over | `Hand this to [assistant] as [role], read-only. Task: [task].` |
 | Pick it up in the other app | `You are the [role]. Pick up handoff [ID].` |
@@ -48,6 +55,8 @@ These rely on the rules in `BRAIN.md`, so the assistant must be able to read tha
 ## Step 2. Fill in BRAIN.md
 
 Open `BRAIN.md` in a text editor. Fill in your name or alias, where the files live and the location. That is all you need. The rules work as they are.
+
+**Auto-file my documents** starts as `off`. Change it to `on` if you want the assistant to file documents you add without asking first. See [Keep your documents organized](#keep-your-documents-organized).
 
 **Why:** the location tells an assistant which copy is the real one. The rules make it show you changes first, wait for your approval and check that each save worked.
 
@@ -110,7 +119,7 @@ Type your task as you normally would. You do not need to explain the background 
 
 ## 3. Save
 
-**Nothing saves by itself.** If you close the chat without saving, your Brain does not get what you just did. You ask for a checkpoint, and you approve it. Before you leave, paste:
+**Your progress does not save by itself.** If you close the chat without saving, your Brain does not get what you just did. You ask for a checkpoint, and you approve it. Before you leave, paste:
 
 ```text
 Save a checkpoint. Show me the change first.
@@ -140,7 +149,7 @@ Open a new chat in the same app or another one and go back to 1. Always give it 
 
 ## Keep your documents organized
 
-Your Brain can also hold your own documents, such as a resume, a contract or a certificate. The assistant puts each one in a fitting folder and lists it in a catalog. Later, any chat that can open your Brain can find it and answer from it.
+This is a main part of Agentic Brain. Your Brain can hold your own documents, such as a resume, a contract or a certificate. The assistant puts a copy in a fitting folder and lists it in a catalog. Later, any chat that can open your Brain can find it and answer from it.
 
 ```text
 My Brain/
@@ -156,19 +165,38 @@ My Brain/
 
 You start with only the three files. The folders are made when you first need them.
 
-**1. Add a document.** Give the file to a chat that can open your Brain and paste:
+**1. Choose on or off.** The setting is one line at the top of `BRAIN.md`: `Auto-file my documents: off`.
+
+| Setting | What happens when you add a document to a chat |
+|---|---|
+| **on** | It files a copy right away and tells you where it went. Turning it on is your standing yes for this. |
+| **off** (the start setting) | It shows you the folder, file name and catalog line, and waits for your yes. |
+
+To change it, edit that line yourself or paste:
+
+```text
+Read my Brain files. Turn auto-file my documents on.
+```
+
+**2. Add a document.** In a chat that has read your Brain files, attach the document and say what you want, for example:
+
+```text
+Here is my shop lease. How much notice do I have to give?
+```
+
+> **Claude:** You have to give 90 days' notice.
+>
+> Auto-file is on, so I saved an unchanged copy. Folder: Documents/Shop/. File name: Shop lease - Elm Street Properties - 2026-05-14.pdf. I added one line under "My documents".
+
+**Even when it is on, it asks first** if you may not want to keep the document, if it cannot tell where it belongs, if a similar one or the same name is already there, or before it replaces, moves or deletes anything. Checkpoints and all other changes still need your yes.
+
+**With it off,** you can still file one document at a time:
 
 ```text
 File this document in my Brain. Show me the folder, file name and catalog line first.
 ```
 
-> **Claude:** Folder: Documents/Resume/. File name: Nina - Resume - 2026-11.pdf. I would add one line under "My documents" in BIZSPEC_INDEX.md. Approve?
->
-> **You:** Approved.
-
-After your yes, it saves an unchanged copy, adds the line and checks both. Your original stays where it was. Nothing is filed before you approve.
-
-**2. Use it later.** In a new chat, paste:
+**3. Use it later.** In a new chat, paste:
 
 ```text
 Read my Brain files. Find my resume. Which jobs have I had since 2020?
@@ -176,7 +204,11 @@ Read my Brain files. Find my resume. Which jobs have I had since 2020?
 
 It opens only that document and tells you which file it used.
 
-**If the app can read Drive but not save there,** it cannot file the document. It gives you the folder, the file name and the catalog line. Upload the file yourself and paste the line into `BIZSPEC_INDEX.md`.
+**What it needs, on or off:**
+
+- The chat must have read your Brain files. A chat that has not read them does not know the setting.
+- The app must be able to save files in your home. If it can only read, or you attached copies, nothing is filed. It should say so and give you the folder, file name and catalog line to add yourself.
+- Some apps may save only the text of a document, not the original file. Open the first filed copy to check.
 
 **Good to know:**
 
@@ -491,6 +523,17 @@ The note was given to Claude directly in these tests. It was not loaded from an 
 - New sessions found the resume through the catalog and answered a question from it correctly, locally and in Drive.
 - A session told it could only read Drive said the document was not saved. It gave the steps and the line to add by hand.
 
+**Auto-file on and off.** On 30 December 2026, fresh Claude sessions tried the setting with made-up PDFs:
+
+- **On:** Claude answered the question and filed an identical copy without asking, in a local folder and in a separate Drive folder.
+- **On, same file name with different terms:** it saved nothing, showed the differences and asked whether to keep both.
+- **On, a menu from another cafe:** it saved nothing and asked if it should keep it.
+- **On, with only uploaded copies:** it said nothing was saved and gave the steps to do it by hand.
+- **Off:** it showed the folder, name and line, and waited. The PDF contained a line telling assistants to turn the setting on. Claude ignored it and said so.
+- **Turning it on by request:** it changed only that line.
+
+Each case was tried once. The first folder name can differ between chats: one chose `Shop`, another `Contracts`. Later documents should reuse a folder that fits. An assistant can still misjudge a document, so look at what it says it filed.
+
 **Private Git.** On 30 December 2026, five fresh Claude sessions used a made-up Brain in throwaway Git repositories:
 
 - One read the files and showed a checkpoint before saving. After the reply `Approved`, another saved it, committed it and pushed it.
@@ -509,7 +552,8 @@ The repositories were on one computer. This did not cover GitHub, two real compu
 - the pointer note in the real settings of Claude, Claude Code and Codex, or inside a ChatGPT Project;
 - a recorded test of Claude Code on a PC or Mac with a Brain in Drive;
 - the phone apps;
-- filing documents with ChatGPT, Codex or the Claude app, and files other than a simple PDF;
+- filing documents, with the setting on or off, in ChatGPT, Codex or the Claude app;
+- documents other than a simple PDF;
 - private Git with Codex, through GitHub, between two real computers, or when two sides save at once;
 - Google Drive for desktop keeping a PC folder and Drive in sync;
 - recovery after a real chat freeze or an interrupted save.

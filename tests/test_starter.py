@@ -38,6 +38,7 @@ class StarterTests(unittest.TestCase):
         for heading in ("Start a chat", "Save a checkpoint", "Create a BizSpec", "File my documents",
                         "Hand work to another assistant"):
             self.assertIn("## " + heading + "\n", rules)
+        self.assertIn("- Auto-file my documents: off\n", rules)
         for rule in ("Wait for my approval", "Reopen it and confirm", "Never say something is saved"):
             self.assertIn(rule, rules)
 

@@ -5,6 +5,7 @@
 Have you kept one chat open for a year because it is your memory? A chat is not memory. Long chats can get compressed, and details get lost. Here you decide what to save, and you can open it any time.
 
 - **Pick up whenever you want.** Open a new chat tomorrow or next month and continue from your last save.
+- **Keep your documents in order.** Add a resume or a contract, and the assistant can file it and list it by itself, so any chat can find it later. You can [turn this on or off](docs/getting-started.md#keep-your-documents-organized).
 - **Work across agents.** ChatGPT and Claude can share the same notes and hand work to each other.
 - **Own your data.** Your notes are plain files in your own storage. When a new agent comes out, point it at the same files.
 
@@ -14,7 +15,7 @@ More reasons are in [Why use it](#why-use-it).
 
 Close a chat halfway through a workshop plan. Open a fresh chat in ChatGPT or Claude. Give it three files and ask what comes next. You can inspect the same notes your assistant is using.
 
-Agentic Brain is a starter kit of Markdown files, prompts and handoff templates. **v0.1 preview** works with manual saves. The kit is free and open source. It requires no background service or API key. Your AI app and storage keep their own plans and limits.
+Agentic Brain is a starter kit of Markdown files, prompts and handoff templates. **v0.1 preview** saves your progress when you ask. Filing documents can run by itself if you turn it on, in an app that can save to your Brain. The kit is free and open source. It requires no background service or API key. Your AI app and storage keep their own plans and limits.
 
 ## Start here
 
@@ -32,7 +33,7 @@ Not sure? Choose Google Drive. See [how to connect each app](docs/getting-starte
 
 **Do I need a Project?** No. Any chat that can open your three files works. In ChatGPT or Claude, a Project is a convenience that saves you from pointing to the files each time. Coding agents use the folder itself. Without one, attach the files and paste the prompt in the first message of each new chat. See [the steps for each app](docs/getting-started.md#do-i-need-a-project).
 
-Fill in the owner, storage and location fields in `BRAIN.md`. Start with the fictional workshop in `CURRENT.md`. The third file, `BIZSPEC_INDEX.md`, points to additional work when you have it.
+Fill in the owner, storage and location fields in `BRAIN.md`. Start with the fictional workshop in `CURRENT.md`. The third file, `BIZSPEC_INDEX.md`, is the catalog of your topics and documents. **Auto-file my documents** starts as `off`. Set it to `on` if you want documents filed without asking first.
 
 The [full instructions](docs/getting-started.md) explain every step, list all the prompts and play out [five scenarios](docs/getting-started.md#part-3-five-scenarios). You can use the files as they are or [make them yours](examples/personalized-brain.md).
 
