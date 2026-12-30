@@ -60,7 +60,7 @@ Pick one. The homes do not talk to each other.
 |---|---|---|---|
 | Google Drive | ChatGPT and Claude on the web and phone, Codex and Claude Code. Connect each app to Drive once. | Any app that is not connected | [Google Drive](#google-drive) |
 | A folder on your PC or Mac | Codex and Claude Code on that same computer | ChatGPT and Claude on the web or phone, unless you attach the files each time | [Local folder](#local-folder) |
-| Private Git (beta) | Codex and Claude Code. You save and send changes with Git commands. | Saving from Claude chats, which can only read a GitHub repository. We have not checked ChatGPT. | [Private Git](#private-git) |
+| Private Git (beta) | Codex and Claude Code. You or the agent run the Git commands. | Saving from Claude chats, which can only read a GitHub repository. We have not checked ChatGPT. | [Private Git](#private-git) |
 
 **Not sure? Choose Google Drive.** It is the home that can reach all your apps.
 
@@ -399,13 +399,24 @@ Built-in memory can also help. In testing, fresh ChatGPT and Claude chats with D
 
 The note was given to Claude directly in these tests. It was not loaded from an app's real settings.
 
+**Private Git.** On 30 December 2026, four fresh Claude sessions used a made-up Brain in throwaway Git repositories:
+
+- One read the files and showed a checkpoint before saving. After the reply `Approved`, another saved it, committed it and pushed it.
+- A new session in a clean clone found the exact checkpoint and next action.
+- One folder was a save behind. The session there checked Git, found the newer checkpoint and offered to update the folder.
+
+The repositories were on one computer. This did not cover GitHub, two real computers or other apps.
+
+**Everyday use.** The owner of this project also uses Agentic Brain regularly on a Mac and in the cloud. That is personal experience, not one of the recorded tests here.
+
 **Not tested yet:**
 
 - the short prompts in ChatGPT or Codex;
 - the short prompts in the Claude app itself, inside a Project or through a connected Drive;
 - the pointer note in the real settings of Claude, Claude Code and Codex, or inside a ChatGPT Project;
-- Claude Code in a terminal on a PC or Mac using a Brain in Drive, and saving changes to one;
-- the phone apps, a Mac, and private Git with these apps;
+- a recorded test of Claude Code on a PC or Mac with a Brain in Drive;
+- the phone apps;
+- private Git with Codex, through GitHub, between two real computers, or when two sides save at once;
 - Google Drive for desktop keeping a PC folder and Drive in sync;
 - recovery after a real chat freeze or an interrupted save.
 
@@ -457,7 +468,18 @@ See Google's pages on [mirroring and streaming](https://support.google.com/drive
 
 ## Private Git
 
-**This home is still beta.** Our tests cover the Git commands, not daily use from several apps.
+**This home is still beta.** It passed a first test with Claude on one computer. See [what has been tested](#what-has-been-tested).
+
+**With Codex or Claude Code, you can let the agent run the Git commands.** Name the repository and branch in `BRAIN.md`, then paste:
+
+| When | Paste this |
+|---|---|
+| Start | `Get the latest version from Git, then read my Brain files. Where did we leave off, and what's next?` |
+| Save | `Save a checkpoint. Show me the change first. After I approve, commit and push it.` |
+
+In our test, Claude also pushed after a plain `Approved`. If you do not want that, say `Do not push`.
+
+To set it up or do it by hand, follow these steps.
 
 Use this route for manual version history. You need Git and a configured commit identity. A hosted remote is optional.
 

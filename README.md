@@ -26,7 +26,7 @@ Agentic Brain is a starter kit of Markdown files, prompts and handoff templates.
 |---|---|---|---|
 | Google Drive | You use several apps, or your phone | ChatGPT, Claude, Codex and Claude Code, once each is connected to Drive | [Drive setup](docs/getting-started.md#google-drive) |
 | Folder on your PC or Mac | You only use coding agents on one computer | Codex and Claude Code on that computer | [Local setup](docs/getting-started.md#local-folder) |
-| Private Git (beta) | You know Git and want version history | Codex and Claude Code, with manual Git commands | [Git setup](docs/getting-started.md#private-git) |
+| Private Git (beta) | You know Git and want version history | Codex and Claude Code. You or the agent run the Git commands | [Git setup](docs/getting-started.md#private-git) |
 
 Not sure? Choose Google Drive. See [how to connect each app](docs/getting-started.md#step-3-choose-one-home).
 
