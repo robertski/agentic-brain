@@ -562,6 +562,16 @@ An earlier session with only a reminder line also offered a checkpoint after a d
 
 Each case was tried once. The first folder name can differ between chats: one chose `Shop`, another `Contracts`. Later documents should reuse a folder that fits. An assistant can still misjudge a document, so look at what it says it filed.
 
+**Feature by feature.** On 30 December 2026, fresh Claude Sonnet sessions tried 36 features with made-up files in a computer folder, usually once each. 35 passed at first. Sending a Brain Channel message failed because new messages went in the wrong folder. After a wording fix, it passed too. New in this run:
+
+- the tidy-up prompt, and advice to get a second opinion in another app;
+- keeping a password out of a checkpoint;
+- noticing a missing Brain file, a missing handoff file, or files that disagree;
+- recovering after a simulated interrupted save, and finding which chat has unfinished work;
+- saving one fact, setting up a full workspace, and sending and checking Brain Channel messages.
+
+In five tests that needed the reply `Approved`, a new session continued from the text of the first part. Drive was not part of this run.
+
 **Private Git.** On 30 December 2026, five fresh Claude sessions used a made-up Brain in throwaway Git repositories:
 
 - One read the files and showed a checkpoint before saving. After the reply `Approved`, another saved it, committed it and pushed it.
@@ -575,7 +585,7 @@ The repositories were on one computer. This did not cover GitHub, two real compu
 
 **Not tested yet:**
 
-- the short prompts in ChatGPT or Codex, and the tidy-up prompt in any app;
+- the short prompts, including the tidy-up prompt, in ChatGPT or Codex;
 - the short prompts in the Claude app itself, inside a Project or through a connected Drive;
 - the pointer note in the real settings of Claude, Claude Code and Codex, or inside a ChatGPT Project;
 - a recorded test of Claude Code on a PC or Mac with a Brain in Drive;
@@ -584,7 +594,7 @@ The repositories were on one computer. This did not cover GitHub, two real compu
 - documents other than a simple PDF;
 - private Git with Codex, through GitHub, between two real computers, or when two sides save at once;
 - Google Drive for desktop keeping a PC folder and Drive in sync;
-- recovery after a real chat freeze or an interrupted save.
+- recovery after a real chat freeze or a save that is really cut off.
 
 **Earlier tests with longer prompts,** on 26 December 2026: ChatGPT and Claude each read the other's checkpoint from Drive. The Codex desktop app and Claude Code each read and saved a local folder on Windows.
 
