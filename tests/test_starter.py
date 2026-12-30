@@ -41,6 +41,12 @@ class StarterTests(unittest.TestCase):
         for rule in ("Wait for my approval", "Reopen it and confirm", "Never say something is saved"):
             self.assertIn(rule, rules)
 
+    def test_personalized_example_keeps_rules(self):
+        """The sample adds personal sections; the starter rules stay word for word."""
+        rules = (START / "BRAIN.md").read_text(encoding="utf-8")
+        sample = (ROOT / "examples/personalized-brain.md").read_text(encoding="utf-8")
+        self.assertIn(rules[rules.index("## Start a chat"):].strip(), sample)
+
     def test_restart(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp) / "My Brain"

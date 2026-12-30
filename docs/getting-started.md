@@ -20,6 +20,7 @@ This guide takes you from download to daily use. Each step says what to do and w
 | Hand work over | `Hand this to [assistant] as [role], read-only. Task: [task].` |
 | Pick it up in the other app | `You are the [role]. Pick up handoff [ID].` |
 | Bring the answer back | `Here is the answer to [ID]. Store it, then show me the fix.` |
+| Change how it works for you | `Update BRAIN.md: [your change]. Show me the change first.` |
 
 These rely on the rules in `BRAIN.md`, so the assistant must be able to read that file. If your `BRAIN.md` is older and has no "Save a checkpoint" section, copy the new sections from the [starter](../starter/BRAIN.md).
 
@@ -35,9 +36,11 @@ These rely on the rules in `BRAIN.md`, so the assistant must be able to read tha
 
 ## Step 2. Fill in BRAIN.md
 
-Open `BRAIN.md` in a text editor. Fill in your name or alias, where the files live and the location. Leave the rules as they are.
+Open `BRAIN.md` in a text editor. Fill in your name or alias, where the files live and the location. That is all you need. The rules work as they are.
 
 **Why:** the location tells an assistant which copy is the real one. The rules make it show you changes first, wait for your approval and check that each save worked.
+
+Want it to sound more like you? See [Make it yours](#make-it-yours). You can do that now or any time later.
 
 Leave `CURRENT.md` as it is for now. It holds a made-up workshop that you use for the test in Step 4.
 
@@ -97,7 +100,7 @@ Save a checkpoint. Show me the change first.
 
 Open a new chat in the same app or another one and go back to 1. Always give it the newest files.
 
-# Part 3: Four scenarios
+# Part 3: Five scenarios
 
 These use a made-up bakery. The chats are invented examples, not real transcripts, and your assistant will word things differently.
 
@@ -222,7 +225,9 @@ If ChatGPT cannot write to your files, save both texts yourself.
 
 ## Scenario 4: PC folder and Drive
 
-The folder on your PC is the main copy. Drive holds a second copy for when you are away. v0.1 does not sync them for you.
+The folder on your PC is the main copy. Drive holds a second copy for when you are away.
+
+**Agentic Brain does not sync them.** Either copy the changed files yourself, as shown here, or let Google's own app do it. See [Keep a PC and Drive in sync](#keep-a-pc-and-drive-in-sync).
 
 **1. On your PC.** Open the My Brain folder in Codex or Claude Code. For Claude Code, open a terminal in that folder and run `claude`. There is nothing to attach. **Paste:**
 
@@ -256,7 +261,75 @@ Read my Brain files. Where did we leave off, and what's next?
 
 **5. Back at the PC.** If you saved while you were away, copy that `CURRENT.md` into the PC folder before you start.
 
+## Scenario 5: One Brain for every project (beta)
+
+You have many projects in different folders and apps. You want one place for all your BizSpecs.
+
+**The idea:** keep one My Brain folder. Give each app one short note that says where it is. Do not copy the three files into every app. `CURRENT.md` changes at every save, so copies soon disagree.
+
+**1. Add the pointer once in each app.**
+
+| App | Where the note goes | Applies to |
+|---|---|---|
+| ChatGPT on the web | Settings → Personalization → Custom instructions | New chats. We have not checked chats inside a Project. |
+| Claude | Settings → Instructions, under "Your Claude" or "Account" | All your Claude conversations |
+| Codex | Settings → Personalization, or the file `.codex/AGENTS.md` in your user folder | Every project on that PC |
+| Claude Code | The file `.claude/CLAUDE.md` in your user folder | Every project on that PC |
+
+Your user folder on Windows is `C:\Users\[your name]`. If the file already has text, add the note below it. In Codex, a file named `AGENTS.override.md` in the same folder replaces `AGENTS.md`.
+
+For Codex and Claude Code, **paste this note** with your own path:
+
+```text
+My Brain is in [C:/Users/me/My Brain]. It covers all my projects.
+When I ask where we left off, name a BizSpec or ask you to save, read BRAIN.md, CURRENT.md and BIZSPEC_INDEX.md there and follow the rules in BRAIN.md.
+Use those live files. Do not copy them into this project. If you cannot open them, tell me.
+This project's own instructions still apply to its code.
+```
+
+For ChatGPT and Claude, connect Google Drive and use the note in [Set it once in ChatGPT](#set-it-once-in-chatgpt). A web chat cannot open a folder on your PC.
+
+**2. Work in any project.** Open the project's folder, start a new chat and **paste:**
+
+```text
+Use BizSpec 001 from my Brain for this project. What's next?
+```
+
+> **Codex:** I read your Brain in C:/Users/me/My Brain and BizSpec 001. Next action: add the 48-hour rule to the order page.
+
+**3. Save as usual.** The checkpoint goes to My Brain, not to the project folder. The app may ask for permission, because My Brain is outside the open project. Read the path before you allow it.
+
+**Good to know:**
+
+- Give each project its own BizSpec, and its own line for the next action in `CURRENT.md`.
+- Save from one chat at a time. Two chats saving together can overwrite each other.
+- If an app cannot open files outside its project, attach the three files.
+
+**This is a beta.** See [what has been tested](#what-has-been-tested) before you rely on it.
+
 # Part 4: Details
+
+## Make it yours
+
+You can leave the files as they are, or change them to fit you. You can also ask your agent to do it. **Paste:**
+
+```text
+Read my Brain files. Help me personalize BRAIN.md. Ask me up to five questions, one at a time. Keep the existing rules. Show me the change before you save.
+```
+
+> **ChatGPT:** Question 1. How do you like answers: short, or with the full reasoning?
+>
+> **You:** Short, answer first.
+>
+> **ChatGPT:** (after the last question) I would add these two sections to BRAIN.md: "About me" and "How I like answers". The rules stay the same. Approve?
+>
+> **You:** Approved.
+
+If it only has copies of your files, it gives you the text and you save it yourself.
+
+**Safe to change:** your details, tone, answer length, the role of each assistant and your own rules. **Keep:** the file names, the rule headings and the Permissions section. The short prompts depend on them.
+
+The [personalized example](../examples/personalized-brain.md) has a table of everything you can update and a filled-in `BRAIN.md`.
 
 ## Do I need a Project?
 
@@ -283,7 +356,7 @@ My Brain: When I ask where we left off, or start a task, first read these three 
 
 3. Open a new chat and type `Where did we leave off?`. The answer should quote your exact checkpoint line.
 
-This was tested in ChatGPT on the web. The Codex desktop app does not read these instructions. Claude's personal preferences have not been tested yet.
+This was tested in ChatGPT on the web. The Codex desktop app does not read these instructions. For Codex, Claude and Claude Code, see [Scenario 5](#scenario-5-one-brain-for-every-project-beta).
 
 Built-in memory can also help. In testing, fresh ChatGPT and Claude chats with Drive connected found the Brain from memory alone. Memory keeps only some things, so do not rely on it.
 
@@ -291,10 +364,19 @@ Built-in memory can also help. In testing, fresh ChatGPT and Claude chats with D
 
 **Short prompts.** On 29 December 2026, fresh Claude sessions tried them with made-up bakery files. They covered start, save, create a BizSpec, hand over, pick up and bring back an answer. Claude showed each change to your existing files before making it, saved the handoff only after approval, and as reviewer changed nothing. One session had only copies and gave back the full `CURRENT.md` to save by hand.
 
+**Make it yours and one Brain for every project.** On 30 December 2026, four more fresh Claude sessions tried these with made-up files:
+
+- Asked to personalize `BRAIN.md`, Claude asked one question first and changed nothing. After approval, another session added the personal sections and left every rule as it was.
+- With the pointer note, Claude worked in a separate project folder. It found My Brain and BizSpec 001, and gave the right next action. Another session showed a checkpoint for My Brain, not for the project, and waited for approval.
+
+The note was given to Claude directly in these tests. It was not loaded from an app's real settings.
+
 **Not tested yet:**
 
 - the short prompts in ChatGPT or Codex;
 - the short prompts in the Claude app itself, inside a Project or through a connected Drive;
+- the pointer note in the real settings of Claude, Claude Code and Codex, or inside a ChatGPT Project;
+- Google Drive for desktop keeping a PC folder and Drive in sync;
 - recovery after a real chat freeze or an interrupted save.
 
 **Earlier tests with longer prompts,** on 26 December 2026: ChatGPT and Claude each read the other's checkpoint from Drive. Codex and Claude Code each read and saved a local folder on Windows.
@@ -310,6 +392,27 @@ This route uses a regular Google Drive folder. You do not need a Google Cloud pr
 5. Run the [restart test](#restart-test). For Markdown files, edit the local copy and replace the existing file in Drive. Reopen it and confirm the new phrase. For native Docs, edit the existing document directly. Do not create a duplicate with the same name.
 
 **A successful Drive test** reads the updated checkpoint from the existing Drive file. A re-uploaded snapshot tests manual recovery only.
+
+## Keep a PC and Drive in sync
+
+Agentic Brain has no sync of its own. You have two choices.
+
+**By hand.** Follow [Scenario 4](#scenario-4-pc-folder-and-drive). Copy the changed files after each save.
+
+**With Google Drive for desktop.** This is Google's free app. Google says that edits on either side then appear on the other. We have not tested it with a Brain yet, so keep a backup at first.
+
+1. Install Drive for desktop and sign in with the account that holds My Brain.
+2. In the app, open **Settings → Preferences → Folders from Drive** and choose **Mirror files**. This keeps a real copy on your PC, also when you are offline. It copies everything in My Drive, so check your disk space first.
+3. Find My Brain in the new My Drive folder on your PC. Open that folder in Codex or Claude Code. Do not keep working in an older copy somewhere else.
+4. Test it. Change the checkpoint line on the PC, wait until the app has finished syncing, then open the file in Drive. Do the same in the other direction.
+
+Watch for three things:
+
+- **Save in one place at a time,** and let it finish syncing before you switch. If both sides changed, you can end up with two versions. Before you save, check that there is only one `CURRENT.md`.
+- **Keep the files as `.md`, not Google Docs.** On the PC, a Google Doc is only a link, so a coding agent cannot read its text.
+- **A chat may not be able to edit your file in Drive.** Some connections can only read files or create new ones. Then take the text it gives you and put it in the existing file yourself.
+
+See Google's pages on [mirroring and streaming](https://support.google.com/drive/answer/13401938?hl=en) and [the app's settings](https://support.google.com/drive/answer/13470231?hl=en).
 
 ## Local folder
 
