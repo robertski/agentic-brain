@@ -18,6 +18,7 @@ Agentic Brain/
 ├── BizSpecs/
 │   ├── 001 - Example Domain/
 │   └── 002 - Another Domain/
+├── Documents/
 ├── Evidence and Notes/
 ├── Outputs/
 └── _System/

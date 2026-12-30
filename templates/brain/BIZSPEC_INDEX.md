@@ -27,6 +27,10 @@ For each numbered BizSpec record:
 - folder path/link
 - canonical BizSpec document link
 
+## My documents
+
+Files you keep in `Documents/`, such as a resume. Add one line each: name, what it is, date and path or link.
+
 ## System / cold context
 
 - Session Index

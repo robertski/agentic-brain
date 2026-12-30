@@ -18,6 +18,7 @@ Agentic Brain/
 ├── DECISIONS.md
 ├── MANIFESTO.md
 ├── BizSpecs/
+├── Documents/
 ├── Evidence and Notes/
 ├── Outputs/
 └── _System/

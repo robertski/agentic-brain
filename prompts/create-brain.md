@@ -11,6 +11,7 @@ Use the current Brain shell:
 - `DECISIONS.md`
 - `MANIFESTO.md`
 - `BizSpecs/`
+- `Documents/`
 - `Evidence and Notes/`
 - `Outputs/`
 - `_System/Sessions/`

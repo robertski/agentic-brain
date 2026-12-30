@@ -41,6 +41,16 @@ A BizSpec is one document for a topic that lasts across chats. When I ask for on
 3. Show me the draft and the line to add to BIZSPEC_INDEX.md. Wait for my approval.
 4. Save it as `BizSpecs/NNN - Name/NNN - Name - BizSpec.md` and add the line to the index.
 
+## File my documents
+
+When I give you a document to keep, such as a resume or a contract:
+
+1. Suggest a folder inside `Documents/` and a clear file name. Reuse a folder that fits. Show me both, plus the line to add under "My documents" in BIZSPEC_INDEX.md: name, what it is, date and path or link. Wait for my approval.
+2. Save an unchanged copy there and add the line. Leave my original where it is. If a similar document is already listed, ask whether to keep both.
+3. Reopen the copy and the index and confirm. If you cannot save, give me the folder, file name and line so I can do it.
+
+When I ask about a document, find it under "My documents", open only that file and tell me which one you used.
+
 ## Hand work to another assistant
 
 When I ask you to hand work over, draft one handoff file and show it to me before saving. Include:

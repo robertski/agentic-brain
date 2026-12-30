@@ -28,14 +28,15 @@ Read the change and reply `Approved`. If the assistant can write to your files, 
 | BRAIN.md | My assistants | Optional, add it | `Claude reviews.` |
 | BRAIN.md | My own rules | Optional, add it | `Prices are in Canadian dollars.` |
 | BRAIN.md | Checkpoint reminder | Optional, add it to your own rules | `When we decide something important or finish a step, offer to save a checkpoint. Wait for my yes.` |
-| BRAIN.md | Start, Save, BizSpec and handoff rules | Best left alone. The short prompts need them. | Keep the headings |
+| BRAIN.md | Start, Save, BizSpec, document and handoff rules | Best left alone. The short prompts need them. | Keep the headings |
 | BRAIN.md | Permissions | Keep. These make it ask first and check each save. | `Read only by default.` |
 | CURRENT.md | Goal, done, open, next action | Yes, at every save | `Next: test the order page.` |
 | BIZSPEC_INDEX.md | One entry per BizSpec | Yes, when you add a topic | `001 - Custom Cakes` |
+| BIZSPEC_INDEX.md | My documents, one line per file | Yes, when you add a document | `Resume, November 2026, Documents/Resume/Nina - Resume - 2026-11.pdf` |
 
 Keep the three file names. The rules and prompts look for them.
 
-Every assistant you give these files to can read them. Leave out passwords, health details and other people's private information. Keep `BRAIN.md` short, because every new chat reads all of it. See [limits and good habits](../docs/getting-started.md#limits-and-good-habits).
+Every assistant you give these files to can read them. Leave out passwords, ID numbers, health details and other people's private information. Keep `BRAIN.md` short, because every new chat reads all of it. See [limits and good habits](../docs/getting-started.md#limits-and-good-habits).
 
 **Nothing saves by itself.** The reminder line only makes the assistant offer a checkpoint. It still needs your yes, and it can forget.
 
@@ -114,6 +115,16 @@ A BizSpec is one document for a topic that lasts across chats. When I ask for on
 2. Draft it with status, goal, rules, approved decisions and open questions.
 3. Show me the draft and the line to add to BIZSPEC_INDEX.md. Wait for my approval.
 4. Save it as `BizSpecs/NNN - Name/NNN - Name - BizSpec.md` and add the line to the index.
+
+## File my documents
+
+When I give you a document to keep, such as a resume or a contract:
+
+1. Suggest a folder inside `Documents/` and a clear file name. Reuse a folder that fits. Show me both, plus the line to add under "My documents" in BIZSPEC_INDEX.md: name, what it is, date and path or link. Wait for my approval.
+2. Save an unchanged copy there and add the line. Leave my original where it is. If a similar document is already listed, ask whether to keep both.
+3. Reopen the copy and the index and confirm. If you cannot save, give me the folder, file name and line so I can do it.
+
+When I ask about a document, find it under "My documents", open only that file and tell me which one you used.
 
 ## Hand work to another assistant
 

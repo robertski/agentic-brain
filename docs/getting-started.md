@@ -26,12 +26,14 @@ This guide takes you from download to daily use. Each step says what to do and w
 | Save | `Save a checkpoint. Show me the change first.` |
 | Tidy up a long file | `CURRENT.md is getting long. Suggest what to remove and what to move to a BizSpec. Show me the change first.` |
 | Start a lasting topic | `Create a BizSpec for: [topic]. Ask me about anything unclear.` |
+| Keep a document | `File this document in my Brain. Show me the folder, file name and catalog line first.` |
+| Use it later | `Read my Brain files. Find my [document]. [your question]` |
 | Hand work over | `Hand this to [assistant] as [role], read-only. Task: [task].` |
 | Pick it up in the other app | `You are the [role]. Pick up handoff [ID].` |
 | Bring the answer back | `Here is the answer to [ID]. Store it, then show me the fix.` |
 | Change how it works for you | `Update BRAIN.md: [your change]. Show me the change first.` |
 
-These rely on the rules in `BRAIN.md`, so the assistant must be able to read that file. If your `BRAIN.md` is older and has no "Save a checkpoint" section, copy the new sections from the [starter](../starter/BRAIN.md).
+These rely on the rules in `BRAIN.md`, so the assistant must be able to read that file. If your `BRAIN.md` is older and has no "Save a checkpoint" or "File my documents" section, copy the new sections from the [starter](../starter/BRAIN.md).
 
 # Part 1: Set up once
 
@@ -135,6 +137,53 @@ Your app may also have its own built-in memory. That is separate. It does not up
 ## 4. Continue anywhere
 
 Open a new chat in the same app or another one and go back to 1. Always give it the newest files.
+
+## Keep your documents organized
+
+Your Brain can also hold your own documents, such as a resume, a contract or a certificate. The assistant puts each one in a fitting folder and lists it in a catalog. Later, any chat that can open your Brain can find it and answer from it.
+
+```text
+My Brain/
+├── BRAIN.md            the rules
+├── CURRENT.md          where you are now
+├── BIZSPEC_INDEX.md    the catalog: your BizSpecs and "My documents"
+├── BizSpecs/           one folder per lasting topic
+├── Documents/          your own files
+│   ├── Resume/
+│   └── Certificates/
+└── _System/Handoffs/   work passed between assistants
+```
+
+You start with only the three files. The folders are made when you first need them.
+
+**1. Add a document.** Give the file to a chat that can open your Brain and paste:
+
+```text
+File this document in my Brain. Show me the folder, file name and catalog line first.
+```
+
+> **Claude:** Folder: Documents/Resume/. File name: Nina - Resume - 2026-11.pdf. I would add one line under "My documents" in BIZSPEC_INDEX.md. Approve?
+>
+> **You:** Approved.
+
+After your yes, it saves an unchanged copy, adds the line and checks both. Your original stays where it was. Nothing is filed before you approve.
+
+**2. Use it later.** In a new chat, paste:
+
+```text
+Read my Brain files. Find my resume. Which jobs have I had since 2020?
+```
+
+It opens only that document and tells you which file it used.
+
+**If the app can read Drive but not save there,** it cannot file the document. It gives you the folder, the file name and the catalog line. Upload the file yourself and paste the line into `BIZSPEC_INDEX.md`.
+
+**Good to know:**
+
+- If you drop a file into `Documents/` yourself, it is not in the catalog yet. Ask the assistant to add a line for it.
+- When you have a newer version, say whether to keep the old one.
+- The assistant reads a document to file it or answer from it, so its text goes to that AI provider. Leave out passwords and ID numbers.
+- Some files are hard to read, such as scans and photos. Check important answers against the file.
 
 ## Limits and good habits
 
@@ -435,6 +484,13 @@ The note was given to Claude directly in these tests. It was not loaded from an 
 
 **Reminder line.** On 30 December 2026, one fresh Claude session had the optional reminder line in `BRAIN.md`. After a decision it offered a checkpoint, showed the change and saved nothing without a yes. One session does not show that it will always remember.
 
+**Your own documents.** On 30 December 2026, fresh Claude sessions filed and used a made-up PDF resume, in a local folder and in a separate Drive folder:
+
+- Asked to file it, Claude showed the folder, name and catalog line and changed nothing.
+- After approval, it saved an identical copy and added the line, locally and in Drive.
+- New sessions found the resume through the catalog and answered a question from it correctly, locally and in Drive.
+- A session told it could only read Drive said the document was not saved. It gave the steps and the line to add by hand.
+
 **Private Git.** On 30 December 2026, five fresh Claude sessions used a made-up Brain in throwaway Git repositories:
 
 - One read the files and showed a checkpoint before saving. After the reply `Approved`, another saved it, committed it and pushed it.
@@ -453,6 +509,7 @@ The repositories were on one computer. This did not cover GitHub, two real compu
 - the pointer note in the real settings of Claude, Claude Code and Codex, or inside a ChatGPT Project;
 - a recorded test of Claude Code on a PC or Mac with a Brain in Drive;
 - the phone apps;
+- filing documents with ChatGPT, Codex or the Claude app, and files other than a simple PDF;
 - private Git with Codex, through GitHub, between two real computers, or when two sides save at once;
 - Google Drive for desktop keeping a PC folder and Drive in sync;
 - recovery after a real chat freeze or an interrupted save.
