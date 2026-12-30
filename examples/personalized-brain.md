@@ -27,6 +27,7 @@ Read the change and reply `Approved`. If the assistant can write to your files, 
 | BRAIN.md | How I like answers | Optional, add it | `Answer first, then the reason.` |
 | BRAIN.md | My assistants | Optional, add it | `Claude reviews.` |
 | BRAIN.md | My own rules | Optional, add it | `Prices are in Canadian dollars.` |
+| BRAIN.md | Checkpoint reminder | Optional, add it to your own rules | `When we decide something important or finish a step, offer to save a checkpoint. Wait for my yes.` |
 | BRAIN.md | Start, Save, BizSpec and handoff rules | Best left alone. The short prompts need them. | Keep the headings |
 | BRAIN.md | Permissions | Keep. These make it ask first and check each save. | `Read only by default.` |
 | CURRENT.md | Goal, done, open, next action | Yes, at every save | `Next: test the order page.` |
@@ -34,7 +35,9 @@ Read the change and reply `Approved`. If the assistant can write to your files, 
 
 Keep the three file names. The rules and prompts look for them.
 
-Every assistant you give these files to can read them. Leave out passwords, health details and other people's private information. Keep `BRAIN.md` short, because every new chat reads all of it.
+Every assistant you give these files to can read them. Leave out passwords, health details and other people's private information. Keep `BRAIN.md` short, because every new chat reads all of it. See [limits and good habits](../docs/getting-started.md#limits-and-good-habits).
+
+**Nothing saves by itself.** The reminder line only makes the assistant offer a checkpoint. It still needs your yes, and it can forget.
 
 ## A filled-in BRAIN.md
 
@@ -76,6 +79,7 @@ These are usual roles, not permissions. I still approve every change.
 - Prices are in Canadian dollars.
 - Keep customer names and phone numbers out of these files.
 - Ask me before suggesting anything that costs money.
+- When we decide something important or finish a step, offer to save a checkpoint. Wait for my yes.
 
 ## Start a chat
 

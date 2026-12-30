@@ -24,6 +24,7 @@ This guide takes you from download to daily use. Each step says what to do and w
 |---|---|
 | Start a chat | `Read my Brain files. Where did we leave off, and what's next?` |
 | Save | `Save a checkpoint. Show me the change first.` |
+| Tidy up a long file | `CURRENT.md is getting long. Suggest what to remove and what to move to a BizSpec. Show me the change first.` |
 | Start a lasting topic | `Create a BizSpec for: [topic]. Ask me about anything unclear.` |
 | Hand work over | `Hand this to [assistant] as [role], read-only. Task: [task].` |
 | Pick it up in the other app | `You are the [role]. Pick up handoff [ID].` |
@@ -107,7 +108,7 @@ Type your task as you normally would. You do not need to explain the background 
 
 ## 3. Save
 
-Before you leave, paste:
+**Nothing saves by itself.** If you close the chat without saving, your Brain does not get what you just did. You ask for a checkpoint, and you approve it. Before you leave, paste:
 
 ```text
 Save a checkpoint. Show me the change first.
@@ -119,9 +120,42 @@ Save a checkpoint. Show me the change first.
 
 **Then:** if the assistant can edit your file, it saves, reopens it and confirms. If you attached copies, it gives you the full text. Paste that into your own `CURRENT.md` and save it. An attached file is a copy, so nothing reaches your real file by itself.
 
+**When to save:** after a decision, when you finish a step, before you switch apps and before you stop for the day.
+
+**Want a reminder?** The starter rules do not include one. You can add this line to your `BRAIN.md`:
+
+```text
+When we decide something important or finish a step, offer to save a checkpoint. Wait for my yes.
+```
+
+The assistant then offers a checkpoint, but it still needs your yes. It can forget, so ask for one yourself when something matters.
+
+Your app may also have its own built-in memory. That is separate. It does not update your Brain files.
+
 ## 4. Continue anywhere
 
 Open a new chat in the same app or another one and go back to 1. Always give it the newest files.
+
+## Limits and good habits
+
+A chat has limited space. Your files, your messages and the answers all share it. As files and chats grow, answers can get slower and miss details. The exact limit depends on the app and your plan.
+
+| Habit | How |
+|---|---|
+| One main topic per chat | For a new topic, save a checkpoint and open a new chat. |
+| One BizSpec per topic | If a BizSpec covers two topics, split it. |
+| Keep `CURRENT.md` short | Keep only what is true now. Remove finished work that no longer matters. Move lasting details to a BizSpec. |
+| Keep `BRAIN.md` short | Every new chat reads all of it. |
+| Open only what the task needs | Name one BizSpec instead of attaching all of them. |
+| Start fresh when a chat gets long | Save, open a new chat and continue from the checkpoint. |
+
+**To tidy up, paste:**
+
+```text
+CURRENT.md is getting long. Suggest what to remove and what to move to a BizSpec. Show me the change first.
+```
+
+Read the suggestion with care. Keep a copy of the old file until you are sure nothing important is gone.
 
 # Part 3: Five scenarios
 
@@ -399,11 +433,14 @@ Built-in memory can also help. In testing, fresh ChatGPT and Claude chats with D
 
 The note was given to Claude directly in these tests. It was not loaded from an app's real settings.
 
-**Private Git.** On 30 December 2026, four fresh Claude sessions used a made-up Brain in throwaway Git repositories:
+**Reminder line.** On 30 December 2026, one fresh Claude session had the optional reminder line in `BRAIN.md`. After a decision it offered a checkpoint, showed the change and saved nothing without a yes. One session does not show that it will always remember.
+
+**Private Git.** On 30 December 2026, five fresh Claude sessions used a made-up Brain in throwaway Git repositories:
 
 - One read the files and showed a checkpoint before saving. After the reply `Approved`, another saved it, committed it and pushed it.
 - A new session in a clean clone found the exact checkpoint and next action.
 - One folder was a save behind. The session there checked Git, found the newer checkpoint and offered to update the folder.
+- Using the two prompts in [Private Git](#private-git), one got the latest version first, then showed the checkpoint and waited for approval.
 
 The repositories were on one computer. This did not cover GitHub, two real computers or other apps.
 
@@ -411,7 +448,7 @@ The repositories were on one computer. This did not cover GitHub, two real compu
 
 **Not tested yet:**
 
-- the short prompts in ChatGPT or Codex;
+- the short prompts in ChatGPT or Codex, and the tidy-up prompt in any app;
 - the short prompts in the Claude app itself, inside a Project or through a connected Drive;
 - the pointer note in the real settings of Claude, Claude Code and Codex, or inside a ChatGPT Project;
 - a recorded test of Claude Code on a PC or Mac with a Brain in Drive;
